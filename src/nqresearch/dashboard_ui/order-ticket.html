@@ -1,0 +1,108 @@
+        <aside class="panel execution-panel" aria-labelledby="execution-title">
+          <header class="ticket-heading">
+            <div class="ticket-title">
+              <h2 id="execution-title">Order ticket</h2>
+              <p id="ticket-instrument">Routing platform</p>
+            </div>
+            <span id="gate-label" class="status-pill stopped">OFF</span>
+          </header>
+          <div class="gate ticket-gate">
+            <div>
+              <label for="gate-switch">Order placement</label>
+              <p id="gate-description">Order placement is disabled.</p>
+            </div>
+            <input id="gate-switch" class="switch" type="checkbox" role="switch" aria-describedby="gate-description" disabled>
+          </div>
+          <p id="ticket-route-warning" class="feedback problem ticket-route-warning" role="status" hidden></p>
+          <form id="order-form" class="order-form execution-ticket">
+            <select id="order-side" name="side" hidden disabled aria-label="Order side">
+              <option value="buy">Buy</option>
+              <option value="sell">Sell</option>
+            </select>
+            <div class="ticket-sides" role="group" aria-label="Order side" aria-describedby="ticket-quote-state">
+              <button type="button" class="ticket-side" id="ticket-sell" aria-pressed="false" disabled>
+                <span class="ticket-side-heading">Sell <small>Bid</small></span>
+                <span class="ticket-side-price" id="ticket-bid">—</span>
+              </button>
+              <button type="button" class="ticket-side" id="ticket-buy" aria-pressed="true" disabled>
+                <span class="ticket-side-heading">Buy <small>Ask</small></span>
+                <span class="ticket-side-price" id="ticket-ask">—</span>
+              </button>
+            </div>
+            <p class="ticket-quote-state" id="ticket-quote-state">Waiting for market quotes</p>
+            <select id="order-kind" name="kind" hidden disabled aria-label="Order type">
+              <option value="market">Market</option>
+              <option value="limit">Limit</option>
+              <option value="stop">Stop</option>
+            </select>
+            <div class="ticket-types" role="group" aria-label="Order type">
+              <button type="button" id="ticket-market" aria-pressed="true" disabled>Market</button>
+              <button type="button" id="ticket-limit" aria-pressed="false" disabled>Limit</button>
+              <button type="button" id="ticket-stop" aria-pressed="false" disabled>Stop</button>
+            </div>
+            <div class="ticket-quantity">
+              <div class="ticket-field-heading">
+                <label for="order-quantity">Contracts</label>
+                <small id="ticket-size-limit"></small>
+              </div>
+              <input id="order-quantity" name="quantity" type="number" value="1" min="1" step="1" inputmode="numeric"
+                aria-describedby="ticket-size-limit" required disabled>
+            </div>
+            <div id="market-order-fields" class="ticket-fields" hidden>
+              <div id="order-price-field" hidden>
+                <label id="order-price-label" for="order-price">Order price</label>
+                <input id="order-price" name="price" type="number" min="0.25" step="0.25" inputmode="decimal" aria-describedby="order-price-help" disabled>
+                <small id="order-price-help" class="ticket-note">Enter a price in whole ticks.</small>
+              </div>
+              <dl class="ticket-economics" aria-label="Contract economics" id="ticket-economics" hidden>
+                <div><dt>Minimum tick</dt><dd id="ticket-min-tick">—</dd></div>
+                <div><dt>Tick value per contract</dt><dd id="ticket-tick-value">—</dd></div>
+                <div><dt>Order value per tick</dt><dd id="ticket-order-tick-value">—</dd></div>
+              </dl>
+              <details class="ticket-bracket ticket-exits" id="order-bracket">
+                <summary>Attached exits <span class="ticket-bracket-summary" id="ticket-exit-summary">Optional</span></summary>
+                <div class="ticket-bracket-body">
+                  <div class="ticket-exit-field">
+                    <div class="ticket-field-heading">
+                      <label for="order-stop-loss">Stop loss <small>ticks</small></label>
+                      <span class="ticket-exit-value" id="ticket-stop-value"></span>
+                    </div>
+                    <input id="order-stop-loss" name="stop_loss_ticks" type="number" min="1" step="1" inputmode="numeric"
+                      aria-describedby="order-bracket-help" disabled>
+                  </div>
+                  <div class="ticket-exit-field">
+                    <div class="ticket-field-heading">
+                      <label for="order-take-profit">Take profit <small>ticks</small></label>
+                      <span class="ticket-exit-value" id="ticket-target-value"></span>
+                    </div>
+                    <input id="order-take-profit" name="take_profit_ticks" type="number" min="1" step="1" inputmode="numeric"
+                      aria-describedby="order-bracket-help" disabled>
+                  </div>
+                  <p class="ticket-note" id="order-bracket-help">Enter both distances for a bracket. TopstepX requires Auto OCO. Dollar estimates exclude fees and slippage.</p>
+                </div>
+              </details>
+            </div>
+            <button id="place-order-button" class="primary-button ticket-submit" type="button" disabled>
+              <span id="ticket-submit-title">Place order</span>
+              <small id="ticket-submit-detail"></small>
+            </button>
+          </form>
+          <p id="execution-feedback" class="feedback" role="status" hidden></p>
+          <details class="ticket-bracket ticket-limit" id="order-limit-settings">
+            <summary id="order-limit-summary">Routing &amp; limits</summary>
+            <div class="ticket-bracket-body">
+              <div class="ticket-routing-choice">
+                <label for="order-platform">Routing platform</label>
+                <select id="order-platform" name="platform" disabled><option value="">Loading platforms</option></select>
+              </div>
+              <p id="routing-detail" class="routing-detail" hidden></p>
+              <label class="ticket-limit-label" for="order-limit-value">Maximum contracts</label>
+              <div class="ticket-limit-controls">
+                <input id="order-limit-value" type="number" value="1" min="1" step="1" inputmode="numeric"
+                  aria-describedby="order-limit-note" disabled>
+                <button id="order-limit-save" class="secondary-button" type="button" disabled>Save limit</button>
+              </div>
+              <small id="order-limit-note" class="ticket-note">Turn order placement off to change the limit.</small>
+            </div>
+          </details>
+        </aside>

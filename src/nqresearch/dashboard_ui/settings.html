@@ -1,0 +1,179 @@
+    <section id="settings-page" class="settings-page" data-page="settings" __NQ_HIDDEN_SETTINGS__ aria-labelledby="settings-title">
+      <header class="settings-heading">
+        <div>
+          <h1 id="settings-title">Settings</h1>
+          <p>Personalize the dashboard and chart workspace.</p>
+        </div>
+        <button class="secondary-button" id="settings-reset-all" type="button">Restore defaults</button>
+      </header>
+      <div class="settings-layout">
+        <div class="settings-controls">
+          <article class="panel settings-card" aria-labelledby="settings-type-heading">
+            <header class="settings-card-heading">
+              <div>
+                <h2 id="settings-type-heading">Text size</h2>
+                <p>Scale labels, controls, and readouts across the dashboard.</p>
+              </div>
+              <button class="secondary-button" id="settings-reset-size" type="button">Default size</button>
+            </header>
+            <div class="settings-slider">
+              <label for="settings-font-scale" class="sr-only">Dashboard text size</label>
+              <span class="settings-text-small" aria-hidden="true">A</span>
+              <input id="settings-font-scale" type="range" min="80" max="140" value="100" step="5">
+              <span class="settings-text-large" aria-hidden="true">A</span>
+              <output id="settings-font-value" for="settings-font-scale">100%</output>
+            </div>
+          </article>
+
+          <article class="panel settings-card" aria-labelledby="settings-palette-heading">
+            <header class="settings-card-heading">
+              <div>
+                <h2 id="settings-palette-heading">Dashboard colors</h2>
+                <p>Positive and Negative set the default chart colors. Use View → Colors for individual chart elements.</p>
+              </div>
+              <button class="secondary-button" id="settings-reset-colors" type="button">Reset colors</button>
+            </header>
+            <div id="settings-color-controls" class="settings-color-controls"></div>
+            <template id="settings-color-template">
+              <div class="settings-color">
+                <input class="settings-color-swatch" type="color">
+                <label class="settings-color-name"></label>
+                <input class="settings-color-code" type="text" maxlength="7" autocomplete="off" spellcheck="false">
+              </div>
+            </template>
+          </article>
+
+          <article class="panel settings-card" aria-labelledby="settings-chart-dll-heading">
+            <header class="settings-card-heading">
+              <div>
+                <h2 id="settings-chart-dll-heading">Chart daily loss limit</h2>
+                <p id="settings-chart-dll-description">Use the fixed DLL shown in TopstepX. Tickspan displays this amount on the chart.</p>
+              </div>
+            </header>
+            <p class="settings-image-name" id="settings-chart-dll-account">Connect a TopstepX account to set a limit.</p>
+            <form id="settings-chart-dll-form" class="settings-chart-dll-form" aria-describedby="settings-chart-dll-description settings-chart-dll-account">
+              <label for="settings-chart-dll-amount">Daily loss limit (USD)
+                <input id="settings-chart-dll-amount" type="number" inputmode="decimal" min="0.01" step="0.01" required disabled>
+              </label>
+              <div class="settings-image-buttons">
+                <button class="primary-button" id="settings-chart-dll-save" type="submit" disabled>Save</button>
+                <button class="secondary-button" id="settings-chart-dll-clear" type="button" disabled>Clear</button>
+              </div>
+            </form>
+            <p id="settings-chart-dll-feedback" class="settings-feedback" role="status"></p>
+          </article>
+
+          <article class="panel settings-card" aria-labelledby="settings-background-heading">
+            <header class="settings-card-heading">
+              <div>
+                <h2 id="settings-background-heading">Chart background</h2>
+                <p>Use your image behind the chart in Market and in its pop-out window.</p>
+              </div>
+            </header>
+            <div class="settings-image-actions">
+              <div>
+                <p id="settings-image-name" class="settings-image-name">No image selected</p>
+                <p id="settings-image-types" class="settings-image-types">PNG, JPEG, WebP, or GIF up to 12 MiB</p>
+              </div>
+              <div class="settings-image-buttons">
+                <input id="settings-image-file" class="sr-only" type="file" accept="image/png,image/jpeg,image/webp,image/gif" tabindex="-1" aria-label="Choose a chart background image">
+                <button id="settings-image-choose" class="secondary-button" type="button" aria-describedby="settings-image-types">Choose image</button>
+                <button id="settings-image-remove" class="secondary-button" type="button" hidden>Remove image</button>
+              </div>
+            </div>
+            <div class="settings-opacity">
+              <label for="settings-image-opacity">Image opacity</label>
+              <input id="settings-image-opacity" type="range" min="0" max="100" step="1" value="35" disabled>
+              <output id="settings-opacity-value" for="settings-image-opacity">35%</output>
+            </div>
+            <label class="settings-image-fit" for="settings-image-fit">
+              Image fit
+              <select id="settings-image-fit" disabled>
+                <option value="cover" selected>Fill chart</option>
+                <option value="contain">Show entire image</option>
+              </select>
+            </label>
+            <label class="settings-image-axes" for="settings-image-axes">
+              Keep price and time scales clear
+              <input id="settings-image-axes" class="switch" type="checkbox" role="switch" checked disabled>
+            </label>
+            <fieldset class="settings-image-position">
+              <legend>Image position</legend>
+              <div class="settings-position-slider">
+                <label for="settings-image-x">Horizontal</label>
+                <input id="settings-image-x" type="range" min="0" max="100" value="50" disabled>
+                <output id="settings-image-x-value" for="settings-image-x">Center</output>
+              </div>
+              <div class="settings-position-slider">
+                <label for="settings-image-y">Vertical</label>
+                <input id="settings-image-y" type="range" min="0" max="100" value="50" disabled>
+                <output id="settings-image-y-value" for="settings-image-y">Center</output>
+              </div>
+              <button id="settings-image-center" class="secondary-button" type="button" disabled>Center image</button>
+            </fieldset>
+          </article>
+          <article class="panel settings-card" aria-labelledby="settings-sound-heading">
+            <header class="settings-card-heading">
+              <div>
+                <h2 id="settings-sound-heading">Alert sound</h2>
+                <p>Make your own sound available when setting a chart alert.</p>
+              </div>
+            </header>
+            <div class="settings-image-actions settings-sound-actions">
+              <div>
+                <p id="settings-sound-name" class="settings-image-name">Default chime</p>
+                <p id="settings-sound-limit" class="settings-image-types">MP3 up to 4 MiB and 60 seconds. Alerts play up to 10 seconds.</p>
+              </div>
+              <div class="settings-image-buttons">
+                <input id="settings-sound-file" class="sr-only" type="file" accept=".mp3,audio/mpeg" tabindex="-1" aria-label="Choose an MP3 alert sound">
+                <button id="settings-sound-choose" class="secondary-button" type="button" aria-describedby="settings-sound-limit">Choose MP3</button>
+                <button id="settings-sound-preview" class="secondary-button" type="button">Preview sound</button>
+                <button id="settings-sound-remove" class="secondary-button" type="button" hidden>Use default</button>
+              </div>
+            </div>
+            <p id="settings-sound-feedback" class="settings-feedback" role="status" aria-live="polite"></p>
+          </article>
+          <p id="settings-feedback" class="settings-feedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <aside class="panel settings-preview" aria-labelledby="settings-preview-heading">
+          <header class="settings-preview-heading">
+            <div>
+              <h2 id="settings-preview-heading">Appearance preview</h2>
+              <p>Changes apply as you adjust them.</p>
+            </div>
+          </header>
+          <div class="settings-preview-workspace">
+            <div class="settings-preview-ticket">
+              <div>
+                <span class="settings-preview-instrument">NQ</span>
+                <span class="settings-preview-contract">E-mini Nasdaq-100</span>
+              </div>
+              <span class="settings-preview-tag">1 min</span>
+            </div>
+            <div class="settings-preview-quote">
+              <div>
+                <span class="settings-preview-label">Last price</span>
+                <strong>24,763.25</strong>
+              </div>
+              <div class="settings-preview-change">
+                <span class="settings-preview-label">Session change</span>
+                <strong>+0.34%</strong>
+              </div>
+            </div>
+            <div class="settings-preview-chart" aria-hidden="true">
+              <img id="settings-preview-image" alt="" draggable="false" hidden>
+              <div class="settings-preview-grid"></div>
+              <div class="settings-preview-candles">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="settings-preview-price-axis"><span>24,770</span><span>24,755</span></div>
+              <div class="settings-preview-time-axis"><span>09:00</span><span>10:00</span><span>11:00</span></div>
+            </div>
+            <p id="settings-preview-image-hint" class="settings-preview-image-hint" hidden>Drag the image to adjust how it fits.</p>
+            <div class="settings-preview-footer"><span>Market workspace</span><a class="primary-button" href="/market" data-route="market">Open chart</a></div>
+          </div>
+        </aside>
+      </div>
+    </section>

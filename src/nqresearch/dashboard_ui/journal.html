@@ -1,0 +1,246 @@
+    <section id="journal-page" data-page="journal" __NQ_HIDDEN_JOURNAL__ class="journal-page" aria-labelledby="journal-title">
+      <header class="journal-heading" data-journal-broker-only>
+        <div>
+          <h1 id="journal-title">Trading journal</h1>
+          <p>Review realized P&amp;L and the fills behind each trade.</p>
+        </div>
+        <div class="journal-heading-actions">
+          <button id="journal-export" class="secondary-button" type="button" title="Export closing fills for the selected account and period" hidden>Export CSV</button>
+          <button id="journal-sync-open" class="primary-button" type="button">Sync history</button>
+        </div>
+      </header>
+
+      <header class="journal-panel-header journal-shadow-heading" data-journal-shadow-only>
+        <div>
+          <h3 id="journal-shadow-title">Today’s trades</h3>
+          <p id="journal-shadow-pnl"></p>
+        </div>
+        <button id="journal-expand" class="secondary-button" type="button" aria-expanded="false" aria-controls="journal-toolbar journal-performance journal-calendar-layout">Expand journal</button>
+      </header>
+
+      <div class="panel journal-toolbar" id="journal-toolbar">
+        <label class="journal-account-picker">
+          <span id="journal-scope-label">Account</span>
+          <select id="journal-account"><option value="">All accounts</option></select>
+        </label>
+        <div class="journal-month-picker" role="group" aria-label="Journal month">
+          <button id="journal-prev" type="button" class="secondary-button" aria-label="Previous month">‹</button>
+          <label>
+            <span class="sr-only">Month and year</span>
+            <input id="journal-month" type="month" min="2000-01" max="9998-12">
+          </label>
+          <button id="journal-next" type="button" class="secondary-button" aria-label="Next month">›</button>
+          <button id="journal-today" type="button" class="secondary-button">This month</button>
+        </div>
+        <button id="journal-all-history" class="secondary-button journal-history-button" type="button" aria-pressed="false">All history</button>
+        <p id="journal-coverage" class="journal-coverage"></p>
+      </div>
+      <p id="journal-feedback" class="journal-feedback" role="status" hidden></p>
+
+      <div id="journal-workspace" class="journal-workspace" aria-busy="true">
+        <section class="journal-performance" id="journal-performance" aria-labelledby="journal-performance-title">
+          <header class="journal-performance-heading">
+            <h2 id="journal-performance-title">Performance</h2>
+            <p id="journal-performance-scope"></p>
+          </header>
+          <dl class="journal-metrics" aria-label="Journal results">
+            <div class="journal-metric journal-metric-primary">
+              <dt>Net P&amp;L</dt><dd id="journal-net">—</dd>
+              <dd class="journal-metric-note" id="journal-pnl-caption">After fees</dd>
+            </div>
+            <div class="journal-metric">
+              <dt>Trade win rate</dt><dd id="journal-win-rate">—</dd>
+              <dd class="journal-metric-note" id="journal-wins-caption">Trades with net P&amp;L</dd>
+              <dd id="journal-trade-mix" class="journal-metric-mix" aria-hidden="true" hidden><span></span></dd>
+            </div>
+            <div class="journal-metric">
+              <dt>Average win / loss</dt><dd id="journal-payoff-ratio">—</dd>
+              <dd class="journal-metric-pair"><span id="journal-metric-avg-win" title="Average winning trade">—</span><span id="journal-metric-avg-loss" title="Average losing trade">—</span></dd>
+            </div>
+            <div class="journal-metric">
+              <dt>Day win rate</dt><dd id="journal-day-win-rate">—</dd>
+              <dd class="journal-metric-note" id="journal-days-caption">Fully valued trading days</dd>
+              <dd id="journal-day-mix" class="journal-metric-mix" aria-hidden="true" hidden><span></span></dd>
+            </div>
+            <div class="journal-metric">
+              <dt>Profit factor</dt><dd id="journal-profit-factor">—</dd>
+              <dd class="journal-metric-pair" id="journal-factor-totals"><span id="journal-winning-pnl" title="Net profit from winning trades">—</span><span id="journal-losing-pnl" title="Net loss from losing trades">—</span></dd>
+              <dd class="journal-metric-note" id="journal-factor-note" hidden></dd>
+            </div>
+            <div class="journal-metric">
+              <dt>Best day share</dt><dd id="journal-best-day-share">—</dd>
+              <dd class="journal-metric-note" id="journal-best-share-caption">Share of period net P&amp;L</dd>
+            </div>
+          </dl>
+          <article class="panel journal-curve-panel" aria-labelledby="journal-curve-title">
+            <header class="journal-curve-heading">
+              <div>
+                <h3 id="journal-curve-title">Cumulative realized P&amp;L</h3>
+                <p id="journal-curve-caption">Daily close · Net of fees</p>
+              </div>
+              <div class="journal-curve-latest">
+                <span id="journal-curve-date"></span>
+                <strong id="journal-curve-value">—</strong>
+              </div>
+            </header>
+            <div class="journal-curve-plot">
+              <canvas id="journal-curve" class="journal-curve" aria-labelledby="journal-curve-title" aria-describedby="journal-curve-caption journal-curve-point" tabindex="0"></canvas>
+              <span id="journal-curve-marker" class="journal-curve-marker" aria-hidden="true" hidden></span>
+              <p id="journal-curve-empty" class="journal-curve-empty" hidden></p>
+            </div>
+            <p id="journal-curve-point" class="sr-only"></p>
+          </article>
+        </section>
+
+        <div class="journal-calendar-layout" id="journal-calendar-layout">
+          <article id="journal-calendar-panel" class="panel journal-calendar-panel" aria-labelledby="journal-calendar-title">
+            <header class="journal-panel-header journal-calendar-heading">
+              <div>
+                <h2 id="journal-calendar-title">Trade calendar</h2>
+                <p id="journal-calendar-period"></p>
+              </div>
+              <div class="journal-calendar-total">
+                <span>Monthly net P&amp;L</span>
+                <strong id="journal-calendar-total">—</strong>
+                <small id="journal-calendar-total-note"></small>
+              </div>
+              <div class="journal-legend" aria-label="Calendar colors">
+                <span><i class="positive" aria-hidden="true"></i>Gain</span>
+                <span><i class="negative" aria-hidden="true"></i>Loss</span>
+              </div>
+            </header>
+            <div class="journal-weekdays" aria-hidden="true">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              <span class="journal-week-column">Weekly total</span>
+            </div>
+            <div id="journal-calendar" class="journal-calendar" aria-label="Daily closing fills and weekly totals"></div>
+            <div id="journal-calendar-empty" class="journal-calendar-empty" hidden>
+              <strong>No closed trades in this view</strong>
+                <p id="journal-calendar-empty-note">Choose another month or sync broker history.</p>
+            </div>
+          </article>
+
+          <aside class="panel journal-breakdown" aria-labelledby="journal-breakdown-title">
+            <header class="journal-panel-header">
+              <div>
+                <h2 id="journal-breakdown-title">Month breakdown</h2>
+                <p id="journal-breakdown-period"></p>
+              </div>
+            </header>
+            <dl class="journal-detail-list">
+              <div><dt>Best day</dt><dd id="journal-best-day">—</dd></div>
+              <div><dt>Worst day</dt><dd id="journal-worst-day">—</dd></div>
+              <div><dt>Average win</dt><dd id="journal-avg-win">—</dd></div>
+              <div><dt>Average loss</dt><dd id="journal-avg-loss">—</dd></div>
+              <div><dt>Fees</dt><dd id="journal-fees">—</dd></div>
+            </dl>
+            <div class="journal-account-breakdown">
+              <h3 id="journal-active-accounts-title">Active accounts</h3>
+              <ul id="journal-account-totals"></ul>
+              <p id="journal-account-empty">No active accounts on record.</p>
+              <div id="journal-saved-accounts" class="journal-saved-accounts" hidden>
+                <h3 id="journal-saved-accounts-title">Saved accounts</h3>
+                <ul id="journal-saved-account-totals"></ul>
+              </div>
+              <details id="journal-archived-accounts" class="journal-archived-accounts" hidden>
+                <summary>
+                  <span>Archived accounts</span>
+                  <span id="journal-archived-count" class="journal-archive-count"></span>
+                </summary>
+                <ul id="journal-archived-account-totals"></ul>
+              </details>
+            </div>
+          </aside>
+        </div>
+
+        <article class="panel journal-ledger" aria-labelledby="journal-ledger-title">
+          <header class="journal-panel-header journal-ledger-heading">
+            <div>
+              <h2 id="journal-ledger-title">Closing fills</h2>
+              <p id="journal-ledger-caption">Select a fill to see its entry and exit details.</p>
+            </div>
+            <div class="journal-trade-filters">
+              <button id="journal-clear-day" class="secondary-button" type="button" hidden>Show full month</button>
+              <label>
+                <span class="sr-only">Filter by instrument</span>
+                <select id="journal-instrument"><option value="">All instruments</option></select>
+              </label>
+              <label>
+                <span class="sr-only">Filter by exit reason</span>
+                <select id="journal-reason">
+                  <option value="">All exits</option>
+                  <option value="stop_loss">Stop loss</option>
+                  <option value="take_profit">Take profit</option>
+                  <option value="trader_close" data-journal-broker-only>Trader close</option>
+                  <option value="reversal" data-journal-broker-only>Reversal</option>
+                  <option value="unknown" data-journal-broker-only>Unknown</option>
+                  <option value="strategy_exit" data-journal-shadow-only>Strategy exit</option>
+                  <option value="session_end" data-journal-shadow-only>Session end</option>
+                </select>
+              </label>
+            </div>
+          </header>
+          <div class="journal-table-wrap" id="journal-table-wrap" hidden>
+            <table class="journal-table">
+              <thead>
+                <tr><th scope="col">Exit time</th><th scope="col">Instrument</th><th scope="col" id="journal-ledger-scope">Account</th><th scope="col">Side</th><th scope="col">Qty</th><th scope="col">Entry</th><th scope="col">Exit</th><th scope="col">Exit reason</th><th scope="col">Net P&amp;L</th><th scope="col"><span class="sr-only">Details</span></th></tr>
+              </thead>
+              <tbody id="journal-trade-rows"></tbody>
+            </table>
+          </div>
+          <p id="journal-ledger-empty" class="journal-ledger-empty">Loading journal…</p>
+          <footer id="journal-ledger-pagination" class="journal-ledger-pagination" hidden>
+            <button type="button" class="secondary-button" id="journal-page-prev">Previous</button>
+            <span id="journal-pages"></span>
+            <button type="button" class="secondary-button" id="journal-page-next">Next</button>
+          </footer>
+        </article>
+      </div>
+
+      <dialog id="journal-sync" class="journal-dialog" aria-labelledby="journal-sync-title" data-journal-broker-only>
+        <form id="journal-sync-form" class="journal-dialog-content">
+          <header class="journal-dialog-heading">
+            <div><h2 id="journal-sync-title">Sync TopstepX history</h2><p>Import fills and order history using your current TopstepX connection.</p></div>
+            <button id="journal-sync-close" class="secondary-button journal-icon-button" type="button" aria-label="Close history sync">×</button>
+          </header>
+          <label class="journal-dialog-field"><span>History month</span><input id="journal-sync-month" type="month" min="2000-01" max="2099-12" required></label>
+          <p id="journal-sync-scope" class="journal-field-note"></p>
+          <p id="journal-sync-feedback" class="journal-feedback" role="status" hidden></p>
+          <div class="journal-dialog-actions"><button class="primary-button" id="journal-sync-submit" type="submit">Sync fills</button></div>
+        </form>
+      </dialog>
+
+      <dialog id="journal-trade" class="journal-dialog journal-trade-dialog" aria-labelledby="journal-trade-title">
+        <form id="journal-trade-form" class="journal-dialog-content">
+          <header class="journal-dialog-heading">
+            <div><h2 id="journal-trade-title">Trade details</h2><p id="journal-trade-subtitle"></p></div>
+            <button id="journal-trade-close" class="secondary-button journal-icon-button" type="button" aria-label="Close trade details">×</button>
+          </header>
+          <dl id="journal-trade-outcome" class="journal-trade-outcome"></dl>
+          <dl id="journal-trade-detail" class="journal-trade-detail"></dl>
+          <details id="journal-trade-entry-fills" class="journal-entry-fills" hidden>
+            <summary>Matched entry fills</summary>
+            <ul id="journal-trade-entry-list"></ul>
+          </details>
+          <div class="journal-trade-annotation" data-journal-broker-only>
+            <label class="journal-dialog-field">
+              <span>Exit reason annotation</span>
+              <select id="journal-trade-reason">
+                <option value="">Use recorded reason</option>
+                <option value="unknown">Unknown</option>
+                <option value="stop_loss">Stop loss</option>
+                <option value="take_profit">Take profit</option>
+                <option value="trader_close">Trader close</option>
+                <option value="reversal">Reversal</option>
+              </select>
+            </label>
+            <label class="journal-dialog-field">
+              <span>Trade note</span>
+              <textarea id="journal-trade-note" rows="3" maxlength="2000" placeholder="Setup, execution, or follow-up"></textarea>
+            </label>
+          </div>
+          <p id="journal-trade-feedback" class="journal-feedback" role="status" hidden></p>
+          <div class="journal-dialog-actions" data-journal-broker-only><button class="primary-button" id="journal-trade-save" type="submit">Save details</button></div>
+        </form>
+      </dialog>
+    </section>

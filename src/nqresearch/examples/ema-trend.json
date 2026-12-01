@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "id": "ema-trend",
+  "label": "20/100 EMA trend",
+  "long": {
+    "op": "gt",
+    "left": {"indicator": "ema", "window": 20},
+    "right": {"indicator": "ema", "window": 100}
+  },
+  "short": {
+    "op": "lt",
+    "left": {"indicator": "ema", "window": 20},
+    "right": {"indicator": "ema", "window": 100}
+  }
+}

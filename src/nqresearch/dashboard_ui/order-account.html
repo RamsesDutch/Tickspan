@@ -1,0 +1,52 @@
+      <section class="panel account-order-panel" id="market-account-panel" aria-labelledby="market-account-title">
+        <header class="panel-heading account-order-heading">
+          <div>
+            <h2 id="market-account-title">Orders &amp; positions</h2>
+            <p id="market-account-route" class="account-order-route">Connect TopstepX to view account activity.</p>
+          </div>
+          <button id="market-account-refresh" class="secondary-button" type="button" disabled>Refresh</button>
+        </header>
+        <div class="account-order-scope" id="market-account-scope" aria-label="Instrument scope" role="group">
+          <button id="market-scope-account" type="button" aria-pressed="true">All contracts</button>
+          <button id="market-scope-contract" type="button" aria-pressed="false">Chart contract</button>
+        </div>
+        <div class="account-order-tabs" role="tablist" aria-label="Account activity">
+          <button id="account-tab-working" type="button" role="tab" aria-selected="true" aria-controls="account-working" data-account-tab="working">Working orders <span id="account-working-count"></span></button>
+          <button id="account-tab-position" type="button" role="tab" aria-selected="false" aria-controls="account-position" data-account-tab="position" tabindex="-1">Positions <span id="account-position-count"></span></button>
+          <button id="account-tab-fills" type="button" role="tab" aria-selected="false" aria-controls="account-fills" data-account-tab="fills" tabindex="-1">Recent fills</button>
+        </div>
+        <div id="account-working" role="tabpanel" aria-labelledby="account-tab-working">
+          <div class="table-scroll" role="region" aria-label="Working orders" tabindex="0">
+            <table>
+              <thead>
+                <tr><th scope="col">Contract</th><th scope="col">Side</th><th scope="col">Type</th><th scope="col">Size</th><th scope="col">Price</th><th scope="col">Status</th><th scope="col">Order ID</th><th scope="col">Actions</th></tr>
+              </thead>
+              <tbody id="market-working-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="account-position" role="tabpanel" aria-labelledby="account-tab-position" hidden>
+          <div class="table-scroll" role="region" aria-label="Open positions" tabindex="0">
+            <table>
+              <thead>
+                <tr><th scope="col">Contract</th><th scope="col">Side</th><th scope="col">Size</th><th scope="col">Average price</th><th scope="col">Actions</th></tr>
+              </thead>
+              <tbody id="market-position-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="account-fills" role="tabpanel" aria-labelledby="account-tab-fills" hidden>
+          <div class="table-scroll" role="region" aria-label="Recent fills for the selected contract" tabindex="0">
+            <table>
+              <thead>
+                <tr><th scope="col">Time</th><th scope="col">Side</th><th scope="col">Contracts</th><th scope="col">Price</th><th scope="col">Gross P&amp;L</th><th scope="col">Fees</th><th scope="col">Commissions</th><th scope="col">Order ID</th></tr>
+              </thead>
+              <tbody id="market-fills-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <footer class="account-order-footer">
+          <p id="market-account-note" class="ticket-note" role="status" hidden></p>
+          <p id="market-management-feedback" class="feedback" role="status" hidden></p>
+        </footer>
+      </section>

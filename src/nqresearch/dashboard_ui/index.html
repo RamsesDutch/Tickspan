@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="nq-csrf" content="__NQ_CSRF__">
+  <title>Tickspan</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/market-chart.css">
+  <link rel="stylesheet" href="/chart-appearance.css">
+  <link rel="stylesheet" href="/chart-trading.css">
+  <link rel="stylesheet" href="/chart-alerts.css">
+  <link rel="stylesheet" href="/chart-line-menu.css">
+  <link rel="stylesheet" href="/chart-indicators.css">
+  <link rel="stylesheet" href="/chart-window.css">
+  <link rel="stylesheet" href="/market-orders.css">
+  <link rel="stylesheet" href="/market-instruments.css">
+  <link rel="stylesheet" href="/panel-resize.css">
+  <link rel="stylesheet" href="/position-pnl.css">
+  <link rel="stylesheet" href="/journal.css">
+  <link rel="stylesheet" href="/research-studio.css">
+  <link rel="stylesheet" href="/shadow.css">
+  <link rel="stylesheet" href="/settings.css">
+  <script src="/appearance.js" defer></script>
+  <script src="/chart-prices.js" defer></script>
+  <script src="/alert-audio.js" defer></script>
+  <script src="/chart-alerts.js" defer></script>
+  <script src="/chart-indicators.js" defer></script>
+  <script src="/chart-drawings.js" defer></script>
+  <script src="/chart-line-menu.js" defer></script>
+  <script src="/chart-trading.js" defer></script>
+  <script src="/market-chart.js" defer></script>
+  <script src="/position-pnl.js" defer></script>
+  <script src="/chart-account.js" defer></script>
+  <script src="/chart-window.js" defer></script>
+  <script src="/market-orders.js" defer></script>
+  <script src="/market-recommendations.js" defer></script>
+  <script src="/market-instruments.js" defer></script>
+  <script src="/panel-resize.js" defer></script>
+  <script src="/prices.js" defer></script>
+  <script src="/journal.js" defer></script>
+  <script src="/research-studio.js" defer></script>
+  <script src="/shadow.js" defer></script>
+  <script src="/settings.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to dashboard</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/market" data-route="market" aria-label="Tickspan Market">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>TICK<strong>SPAN</strong></span>
+      </a>
+      <nav aria-label="Dashboard">
+        <a href="/market" data-route="market">Market</a>
+        <a href="/journal" data-route="journal">Journal</a>
+        <a href="/research" data-route="research">Research</a>
+        <a href="/strategies" data-route="strategies">Strategies</a>
+        <a href="/shadow" data-route="shadow">Shadow</a>
+        <a href="/connections" data-route="connections">Connections &amp; Activity</a>
+        <a href="/settings" data-route="settings">Settings</a>
+      </nav>
+      <a id="workspace-order" href="/market" data-route="market" class="status-pill ready workspace-order" hidden>Orders ON</a>
+      <span class="workspace"><span class="workspace-dot" aria-hidden="true"></span> Local workspace</span>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <section id="market" data-page="market" __NQ_HIDDEN_MARKET__ class="market-section" aria-labelledby="market-title" data-market-recommendations-view>
+      <div class="market-workstation">
+        <article class="panel market-panel">
+          <header class="market-heading">
+            <h1 id="market-title" class="sr-only">Futures trading terminal</h1>
+            <div id="market-instrument-picker"></div>
+            <dl class="market-values" aria-label="Latest quote">
+              <div class="market-price"><dt>Last</dt><dd id="market-price">—</dd></div>
+              <div><dt>Bid</dt><dd id="market-bid">—</dd></div>
+              <div><dt>Ask</dt><dd id="market-ask">—</dd></div>
+              <div><dt>Spread</dt><dd id="market-spread">—</dd></div>
+            </dl>
+            <div class="market-actions">
+              <details class="market-feed-menu" id="market-feed-menu" name="workstation-menu">
+                <summary class="market-feed-trigger" title="Market feed controls">
+                  <span class="sr-only">Market feed</span>
+                  <span id="market-status" class="status-pill neutral" role="status">Disconnected</span>
+                </summary>
+                <div class="market-feed-panel" id="market-controls" role="group" aria-label="Market feed" aria-describedby="market-note">
+                  <p id="market-source" class="market-source"></p>
+                  <button id="market-start" class="secondary-button" type="button" disabled>Start feed</button>
+                  <button id="market-pause" class="secondary-button" type="button" disabled>Pause feed</button>
+                </div>
+              </details>
+              <button type="button" class="secondary-button market-recommendations-toggle" data-market-recommendations-toggle aria-pressed="false" aria-controls="market-recommendations" title="Show live Shadow setups and AI reviews.">
+                AI recommendations <span data-market-recommendations-state aria-hidden="true">Off</span>
+              </button>
+              <a class="secondary-button chart-popout" href="/chart" target="nq-live-chart" data-chart-popout>Pop out <span aria-hidden="true">↗</span></a>
+            </div>
+__NQ_CHART_ACCOUNT__
+          </header>
+          <div id="market-workstation-chart" class="workstation-chart"></div>
+          <footer class="market-footer">
+            <p id="market-note">Connect TopstepX to view futures quotes.</p>
+            <p><time id="market-time"></time> <span id="market-age"></span></p>
+            <p id="market-action-feedback" class="market-action-feedback" role="status" hidden></p>
+          </footer>
+        </article>
+        <div class="market-ticket-column" id="market-execution-panel">
+__NQ_TRADE_TICKET__
+          <aside class="panel market-recommendations" id="market-recommendations" aria-labelledby="market-recommendations-title" data-market-recommendations-panel hidden>
+            <header>
+              <h2 id="market-recommendations-title">AI recommendations</h2>
+            </header>
+            <div id="market-recommendations-content" data-market-recommendations-content aria-live="polite"></div>
+          </aside>
+        </div>
+      </div>
+__NQ_TRADE_ACCOUNT__
+    </section>
+
+__NQ_JOURNAL__
+
+    <section id="overview" data-page="research" __NQ_HIDDEN_RESEARCH__ aria-labelledby="research-title">
+__NQ_RESEARCH_STUDIO__
+      <details class="research-reference" id="research-reference">
+      <summary class="secondary-button">Reference study</summary>
+      <header class="page-heading">
+        <div>
+          <h2 id="title">Strategy research benchmarks</h2>
+        </div>
+        <div class="provenance">
+          <span class="status-pill neutral" id="source-label">Loading study</span>
+          <span class="period-label" id="period-label"></span>
+        </div>
+      </header>
+
+      <div class="metrics" id="metrics" aria-label="Selected strategy metrics">
+        <div class="metric-card"><span>Net return</span><strong>—</strong><small>After transaction costs</small></div>
+        <div class="metric-card"><span>Sharpe</span><strong>—</strong><small>Annualized daily returns</small></div>
+        <div class="metric-card"><span>Max drawdown</span><strong>—</strong><small>Peak to trough</small></div>
+        <div class="metric-card"><span>Ending equity</span><strong>—</strong><small>USD</small></div>
+      </div>
+
+      <div class="research-performance">
+        <article class="panel chart-panel" aria-labelledby="performance-title">
+          <header class="panel-heading chart-heading">
+            <div>
+              <p class="eyebrow">Strategy study</p>
+              <h2 id="performance-title">Performance</h2>
+            </div>
+            <label class="strategy-picker">
+              <span class="sr-only">Highlighted strategy</span>
+              <select id="strategy-select" disabled><option value="">Loading strategies</option></select>
+            </label>
+          </header>
+          <div class="chart-tools">
+            <div class="segments" role="group" aria-label="Performance measure">
+              <button type="button" data-measure="equity" aria-pressed="true">Equity</button>
+              <button type="button" data-measure="drawdown" aria-pressed="false">Drawdown</button>
+            </div>
+            <div class="segments quiet" role="group" aria-label="Chart time range">
+              <button type="button" data-range="126" aria-pressed="false">6M</button>
+              <button type="button" data-range="252" aria-pressed="false">1Y</button>
+              <button type="button" data-range="all" aria-pressed="true">All</button>
+            </div>
+          </div>
+          <div class="plot-frame" id="plot-frame">
+            <canvas id="performance-chart" role="img" tabindex="0" aria-label="Strategy performance chart. Use arrow keys to inspect daily values."></canvas>
+            <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+            <p id="chart-empty" class="chart-empty">Loading strategy performance…</p>
+          </div>
+          <div class="chart-footer">
+            <div id="chart-legend" class="legend" aria-label="Chart series"></div>
+            <span id="chart-reading" class="sr-only" aria-live="polite"></span>
+          </div>
+        </article>
+
+      </div>
+
+      <article class="panel comparison-panel" aria-labelledby="comparison-title">
+        <header class="panel-heading">
+          <div>
+            <p class="eyebrow">Benchmark comparison</p>
+            <h2 id="comparison-title">Strategy results</h2>
+          </div>
+          <label class="strategy-picker" id="window-picker-wrap" hidden>
+            <span class="sr-only">Evaluation window</span>
+            <select id="window-picker"></select>
+          </label>
+        </header>
+        <div class="table-scroll" role="region" aria-label="Strategy comparison table" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Strategy</th><th scope="col">Net return</th><th scope="col">Sharpe</th>
+                <th scope="col">Max drawdown</th><th scope="col">Executions</th><th scope="col">Costs</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-body"><tr><td colspan="6">Loading strategy results…</td></tr></tbody>
+          </table>
+        </div>
+      </article>
+      </details>
+    </section>
+
+    <section id="strategy-library" data-page="strategies" __NQ_HIDDEN_STRATEGIES__ class="lower-section" aria-labelledby="strategy-library-title">
+      <header class="section-heading">
+        <div>
+          <h1 id="strategy-library-title">Strategy Library</h1>
+          <p id="strategy-library-dataset" class="strategy-library-dataset">Checking the available research dataset…</p>
+        </div>
+        <div class="strategy-library-links">
+          <a id="strategy-price-link" class="strategy-example-download" href="#historical-nq-price" hidden>View price chart</a>
+          <span id="strategy-library-source" class="status-pill neutral">Loading</span>
+        </div>
+      </header>
+
+      <div class="strategy-library-grid">
+        <article class="panel strategy-library-controls" aria-labelledby="strategy-import-title">
+          <form id="strategy-import-form" class="strategy-library-form">
+            <h3 id="strategy-import-title">Import a strategy</h3>
+            <label for="strategy-import-format">Definition format</label>
+            <select id="strategy-import-format">
+              <option value="json">JSON definition</option>
+              <option value="pine">TradingView Pine Script</option>
+            </select>
+            <div id="strategy-pine-entry" class="strategy-pine-entry" hidden>
+              <label for="strategy-pine-source">Paste Pine Script from TradingView</label>
+              <textarea id="strategy-pine-source" rows="7" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="strategy-pine-help strategy-library-feedback" placeholder="//@version=6"></textarea>
+              <p id="strategy-pine-help" class="strategy-library-detail">Supports a subset of Pine strategy rules. Paste source or choose a .pine file up to 16 KiB.</p>
+            </div>
+            <label id="strategy-import-file-label" for="strategy-import-file">Strategy definition (.json)</label>
+            <input id="strategy-import-file" type="file" accept=".json,application/json" aria-describedby="strategy-library-feedback" required>
+            <a id="strategy-example-download" class="strategy-example-download" download="strategy-example.json" hidden>Download example JSON</a>
+            <a id="strategy-pine-example-download" class="strategy-example-download" download="strategy-example.pine" hidden>Download example Pine Script</a>
+            <button id="strategy-import-button" class="secondary-button" type="submit" disabled>Import strategy</button>
+          </form>
+          <form id="strategy-backtest-form" class="strategy-library-form">
+            <h3>Quick daily NQ comparison</h3>
+            <p class="strategy-library-detail">For other instruments and custom backtest settings, open <a href="/research" data-route="research">Research</a>.</p>
+            <label for="strategy-library-select">Saved strategy</label>
+            <select id="strategy-library-select" required disabled><option value="">Loading strategies…</option></select>
+            <p id="strategy-library-definition" class="strategy-library-detail" hidden></p>
+            <a id="strategy-definition-download" class="strategy-example-download" download="strategy-definition.json" hidden>Download strategy JSON</a>
+            <a id="strategy-pine-download" class="strategy-example-download" download="strategy-source.pine" hidden>Download original Pine Script</a>
+            <button id="strategy-backtest-button" class="primary-button" type="submit" disabled>Run backtest</button>
+          </form>
+          <p id="strategy-library-feedback" class="feedback strategy-library-feedback" role="status" hidden></p>
+        </article>
+
+        <article class="panel strategy-library-result" aria-labelledby="strategy-result-title">
+          <header class="panel-heading strategy-result-heading">
+            <div>
+              <h3 id="strategy-result-title">Backtest comparison</h3>
+              <p id="strategy-result-assumptions" class="strategy-library-detail" hidden></p>
+            </div>
+            <div class="segments" role="group" aria-label="Backtest metrics window" hidden id="strategy-result-windows">
+              <button type="button" data-library-window="full" aria-pressed="true">Full sample</button>
+              <button type="button" data-library-window="development" aria-pressed="false">Development</button>
+              <button type="button" data-library-window="holdout" aria-pressed="false">Holdout</button>
+            </div>
+          </header>
+          <div class="plot-frame strategy-library-plot">
+            <canvas id="strategy-library-chart" role="img" tabindex="0" aria-label="Backtest equity. Use arrow keys to inspect values."></canvas>
+            <p id="strategy-result-empty" class="chart-empty">Run a daily NQ backtest to compare the strategy with the available benchmarks.</p>
+            <div id="strategy-result-tooltip" class="chart-tooltip" hidden></div>
+          </div>
+          <div id="strategy-result-legend" class="strategy-result-legend" aria-label="Equity series"></div>
+          <span id="strategy-result-reading" class="sr-only" aria-live="polite"></span>
+          <div class="table-scroll" role="region" aria-label="Backtest comparison results" tabindex="0" id="strategy-result-table" hidden>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Strategy</th><th scope="col">Net return</th><th scope="col">Sharpe</th>
+                  <th scope="col">Max drawdown</th><th scope="col">Executions</th><th scope="col">Costs</th>
+                </tr>
+              </thead>
+              <tbody id="strategy-result-body"></tbody>
+            </table>
+          </div>
+          <p id="strategy-result-window-detail" class="strategy-result-window-detail" hidden></p>
+          <details id="strategy-result-sensitivity" class="strategy-result-sensitivity" hidden>
+            <summary>Full-sample slippage sensitivity</summary>
+            <div class="table-scroll" role="region" aria-label="Full-sample slippage sensitivity" tabindex="0">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Strategy</th><th scope="col">Ticks per side</th><th scope="col">Net return</th>
+                    <th scope="col">Sharpe</th><th scope="col">Max drawdown</th><th scope="col">Costs</th>
+                  </tr>
+                </thead>
+                <tbody id="strategy-sensitivity-body"></tbody>
+              </table>
+            </div>
+          </details>
+        </article>
+      </div>
+
+      <article id="historical-nq-price" class="panel historical-price-panel" tabindex="-1" aria-labelledby="historical-nq-title" hidden>
+        <header class="panel-heading historical-price-heading">
+          <div>
+            <h3 id="historical-nq-title">Historical NQ price</h3>
+            <p id="historical-price-source" class="strategy-library-detail"></p>
+          </div>
+          <span id="historical-price-data" class="status-pill neutral"></span>
+        </header>
+        <div class="historical-price-tools" aria-label="Historical chart controls">
+          <label class="historical-price-style">Chart type
+            <select id="historical-price-mode" aria-describedby="historical-price-note">
+              <option value="line">Line (close)</option>
+              <option value="open-close">Open/close</option>
+              <option value="ohlc">OHLC bars</option>
+              <option value="candles">Candlesticks</option>
+            </select>
+          </label>
+          <div class="segments quiet historical-range" role="group" aria-label="History range">
+            <button type="button" data-price-range="3" aria-pressed="false">3M</button>
+            <button type="button" data-price-range="12" aria-pressed="false">1Y</button>
+            <button type="button" data-price-range="all" aria-pressed="true">All</button>
+          </div>
+          <div class="historical-navigation" role="group" aria-label="Historical chart navigation">
+            <button id="historical-price-earlier" type="button" class="secondary-button">Earlier</button>
+            <button id="historical-price-later" type="button" class="secondary-button">Later</button>
+            <button id="historical-price-zoom-in" type="button" class="secondary-button" aria-label="Zoom in" title="Zoom in">+</button>
+            <button id="historical-price-zoom-out" type="button" class="secondary-button" aria-label="Zoom out" title="Zoom out">−</button>
+            <button id="historical-price-reset" type="button" class="secondary-button">Reset view</button>
+          </div>
+          <label class="historical-fill-toggle"><input id="historical-price-fills" type="checkbox" checked> Show simulated fills</label>
+        </div>
+        <div class="plot-frame historical-price-plot">
+          <canvas id="historical-price-canvas" role="img" tabindex="0" aria-label="Historical daily NQ price chart" aria-describedby="historical-price-keys"></canvas>
+          <div id="historical-price-tooltip" class="chart-tooltip historical-price-tooltip" hidden></div>
+          <span id="historical-price-reading" class="sr-only" aria-live="polite"></span>
+        </div>
+        <footer class="historical-price-footer">
+          <div class="historical-price-key" aria-label="Historical chart indicators">
+            <span><i class="historical-roll-mark" aria-hidden="true"></i>Contract roll</span>
+            <span><i class="historical-warmup-mark" aria-hidden="true"></i>Warm-up</span>
+            <span><i class="historical-scored-mark" aria-hidden="true"></i>Backtest begins</span>
+            <span><i class="historical-holdout-mark" aria-hidden="true"></i>Holdout begins</span>
+            <span id="historical-fill-key"><i class="historical-buy-mark" aria-hidden="true"></i>Buy <i class="historical-sell-mark" aria-hidden="true"></i>Sell <i class="historical-outgoing-mark" aria-hidden="true"></i>Outgoing expiry</span>
+          </div>
+          <p id="historical-price-note"></p>
+          <p id="historical-price-keys">Drag to pan. Shift + scroll to zoom. With the chart focused, use arrow keys to inspect, Shift + arrows to pan, and + or − to zoom.</p>
+          <p id="historical-price-window" role="status"></p>
+        </footer>
+      </article>
+    </section>
+
+    <section id="connections" data-page="connections" __NQ_HIDDEN_CONNECTIONS__ class="lower-section" aria-labelledby="connections-title">
+      <header class="section-heading">
+        <div>
+          <p class="eyebrow">Broker access</p>
+          <h1 id="connections-title">Connections</h1>
+        </div>
+        <button id="refresh-connections" class="secondary-button" type="button" disabled>Refresh status</button>
+      </header>
+      <div id="connection-grid" class="connection-grid">
+        <article class="panel connection-card"><p>Loading available connections…</p></article>
+      </div>
+      <p id="connection-feedback" class="feedback connection-feedback" role="status" hidden></p>
+
+      <section id="activity" class="lower-section" aria-labelledby="activity-title">
+        <header class="section-heading">
+          <div>
+            <h2 id="activity-title">Order activity</h2>
+            <p class="connection-note">Recent order and connection events from this dashboard session.</p>
+          </div>
+        </header>
+        <article class="panel activity-panel">
+          <div class="table-scroll" role="region" aria-label="Order activity table" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Time</th><th scope="col">Event</th>
+                  <th scope="col">Status</th><th scope="col">Detail</th>
+                </tr>
+              </thead>
+              <tbody id="activity-body"><tr><td colspan="4">No activity recorded.</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </section>
+__NQ_SHADOW__
+__NQ_SETTINGS__
+  </main>
+  <footer class="shell footer">
+    <span>Tickspan</span><span id="footer-source">Quantitative research and trading</span>
+  </footer>
+
+  <dialog id="connection-account-dialog" aria-labelledby="connection-account-dialog-title" aria-describedby="connection-account-note">
+    <div class="dialog-content">
+      <h2 id="connection-account-dialog-title">Switch account</h2>
+      <p id="connection-account-note">Order placement switches off when you change accounts.</p>
+      <form id="connection-account-form">
+        <div class="broker-fields">
+          <div class="broker-field wide">
+            <label for="connection-account-picker">Broker account</label>
+            <select id="connection-account-picker" required disabled></select>
+          </div>
+        </div>
+        <p id="connection-account-feedback" class="feedback broker-feedback" role="status" hidden></p>
+        <div class="dialog-actions">
+          <button id="connection-account-cancel" class="secondary-button" type="button">Cancel</button>
+          <button id="connection-account-submit" class="primary-button" type="submit" disabled>Switch account</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="broker-dialog" aria-labelledby="broker-dialog-title" aria-describedby="broker-intro">
+    <div class="dialog-content">
+      <header class="broker-heading">
+        <h2 id="broker-dialog-title">Connect broker</h2>
+        <span class="status-pill neutral">Local session</span>
+      </header>
+      <p id="broker-intro"></p>
+      <ul id="broker-links" class="broker-links" hidden></ul>
+      <form id="broker-form" autocomplete="off">
+        <div id="broker-fields" class="broker-fields"></div>
+        <div id="broker-oauth-panel" class="broker-oauth-panel" hidden>
+          <p id="broker-redirect" hidden></p>
+          <label class="broker-oauth-scope"><input id="broker-oauth-scope" type="checkbox"> Request trading access from cTrader</label>
+          <button id="broker-oauth" class="secondary-button" type="button">Authorize in cTrader</button>
+          <a id="broker-oauth-link" target="_blank" rel="noopener noreferrer" hidden>Open cTrader authorization</a>
+        </div>
+        <p id="broker-feedback" class="feedback broker-feedback" role="status" hidden></p>
+        <p class="broker-session-note">Credentials stay in this running dashboard session. Checking or connecting switches order placement OFF.</p>
+        <div class="dialog-actions">
+          <button id="broker-cancel" class="secondary-button" type="button">Cancel</button>
+          <button id="broker-submit" class="primary-button" type="submit" disabled>Check and connect</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+__NQ_TRADE_DIALOGS__
+</body>
+</html>

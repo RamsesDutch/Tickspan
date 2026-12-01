@@ -1,0 +1,274 @@
+<div id="research-studio" class="research-studio">
+  <header class="research-hero">
+    <div>
+      <h1 id="research-title">Strategy research</h1>
+      <p>Test strategies on your own historical data and compare performance on a later holdout period.</p>
+    </div>
+    <div class="research-hero-links">
+      <button id="research-sample" class="secondary-button" type="button" disabled>Run sample backtest</button>
+      <a class="secondary-button" href="/strategies" data-route="strategies">Strategy library <span aria-hidden="true">↗</span></a>
+      <a href="#research-reference" class="research-reference-link">Reference study <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <div class="research-workbench">
+    <article class="panel research-setup" aria-labelledby="research-setup-title">
+      <header>
+        <h2 id="research-setup-title">Experiment setup</h2>
+        <details class="research-guide">
+          <summary>How to run an experiment</summary>
+          <ol>
+            <li>Run the sample to see a momentum strategy and two benchmarks on synthetic bars. The sample resets the experiment settings.</li>
+            <li>Import historical bars, check the column mapping and instrument, then choose a built-in strategy or one saved in the Strategy Library.</li>
+            <li>Set dates and trading costs, then select Run backtest to apply them. Review the Holdout for the latest part of the date range and use Price &amp; fills to inspect simulated entries and exits.</li>
+          </ol>
+        </details>
+      </header>
+      <section class="research-import" aria-labelledby="research-import-title">
+        <h3 id="research-import-title" class="sr-only">Historical data</h3>
+        <div class="research-import-actions">
+          <button id="research-import-button" class="secondary-button" type="button" disabled>Import data</button>
+          <input id="research-file" class="sr-only" type="file" accept=".csv,.tsv,.txt,.json,.gz,.zip" tabindex="-1" aria-label="Choose a market data file">
+          <a id="research-example" download="market-data-example.csv" hidden>CSV template</a>
+        </div>
+      </section>
+      <form id="research-experiment">
+        <fieldset id="research-experiment-fields" disabled>
+          <legend class="sr-only">Experiment inputs</legend>
+          <div class="research-field">
+            <label for="research-dataset">Dataset</label>
+            <select id="research-dataset" aria-describedby="research-dataset-detail" required></select>
+            <p id="research-dataset-detail" class="research-hint">Loading datasets…</p>
+          </div>
+          <div class="research-field">
+            <label for="research-strategy">Strategy</label>
+            <select id="research-strategy" aria-describedby="research-strategy-detail" required></select>
+            <p id="research-strategy-detail" class="research-hint"></p>
+          </div>
+          <div class="research-input-pair">
+            <label class="research-field">Start date <input id="research-start" type="date"></label>
+            <label class="research-field">End date <input id="research-end" type="date"></label>
+          </div>
+          <label class="research-field">Holdout (%) <input id="research-holdout-percent" type="number" min="1" max="99" step="1" aria-describedby="research-holdout-hint" required><span id="research-holdout-hint" class="research-hint">Last share of the evaluation period</span></label>
+          <label class="research-field">Benchmarks
+            <select id="research-benchmarks">
+              <option value="both">One-unit long and volatility-targeted long</option>
+              <option value="long">One-unit long</option>
+              <option value="none">Strategy only</option>
+              <optgroup id="research-benchmark-strategies" label="Compare another saved strategy"></optgroup>
+            </select>
+          </label>
+          <details class="research-settings">
+            <summary>Capital, costs and exposure</summary>
+            <label class="research-field"><span id="research-capital-label">Starting equity</span> <input id="research-capital" type="number" min="1" step="any" required></label>
+            <div class="research-input-pair">
+              <label class="research-field"><span id="research-commission-label">Commission / side</span> <input id="research-commission" type="number" min="0" step="any" required></label>
+              <label class="research-field">Slippage / side (ticks) <input id="research-slippage" type="number" min="0" step="1" required></label>
+            </div>
+            <div class="research-input-pair">
+              <label class="research-field">Max units <input id="research-max-contracts" type="number" min="1" step="1" required></label>
+              <label class="research-field">Max exposure (× equity) <input id="research-max-leverage" type="number" min="0.01" step="any" required></label>
+            </div>
+          </details>
+          <details class="research-settings">
+            <summary>Annualization and volatility sizing</summary>
+            <label class="research-field">Bars per year <input id="research-periods" type="number" min="1" step="any" required></label>
+            <div class="research-input-pair">
+              <label class="research-field">Volatility target (%) <input id="research-target-vol" type="number" min="0.01" step="any" required></label>
+              <label class="research-field">Volatility lookback (bars) <input id="research-vol-window" type="number" min="2" step="1" required></label>
+            </div>
+          </details>
+          <button class="primary-button research-run-button" type="submit">Run backtest</button>
+        </fieldset>
+      </form>
+      <p id="research-feedback" class="research-feedback" role="status" hidden></p>
+      <button id="research-retry" class="secondary-button research-retry" type="button" hidden>Reload research setup</button>
+    </article>
+
+    <article class="panel research-result" aria-labelledby="research-result-title">
+      <header class="research-result-head">
+        <div>
+          <h2 id="research-result-title">Backtest results</h2>
+          <p id="research-result-description" class="research-hint">Choose a dataset and run a strategy to compare its results.</p>
+        </div>
+        <span id="research-result-source" class="status-pill" hidden></span>
+      </header>
+      <div id="research-empty" class="research-empty">
+        <div class="research-empty-plot" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div>
+          <h3 id="research-empty-title">Choose a strategy and dataset</h3>
+          <p id="research-empty-description">The report shows equity, drawdown, transaction costs and simulated fills by evaluation window.</p>
+        </div>
+      </div>
+      <div id="research-result-content" hidden>
+        <p id="research-result-status" class="research-result-status" role="status" hidden></p>
+        <div class="research-result-toolbar">
+          <div class="segments" role="group" aria-label="Evaluation window">
+            <button type="button" data-research-window="holdout" aria-pressed="true">Holdout</button>
+            <button type="button" data-research-window="development" aria-pressed="false">Development</button>
+            <button type="button" data-research-window="full" aria-pressed="false">Full sample</button>
+          </div>
+          <p id="research-window-detail" class="research-hint"></p>
+        </div>
+        <p id="research-applied-costs" class="research-hint research-applied-costs"></p>
+        <dl class="research-kpis" aria-label="Selected strategy metrics">
+          <div><dt>Net return</dt><dd id="research-kpi-return">—</dd></div>
+          <div><dt>Sharpe</dt><dd id="research-kpi-sharpe">—</dd></div>
+          <div><dt>Max drawdown</dt><dd id="research-kpi-drawdown">—</dd></div>
+          <div><dt>Ending equity</dt><dd id="research-kpi-equity">—</dd></div>
+        </dl>
+        <div class="research-chart-head">
+          <div class="segments" role="group" aria-label="Chart measure">
+            <button type="button" data-research-measure="equity" aria-pressed="true">Equity</button>
+            <button type="button" data-research-measure="drawdown" aria-pressed="false">Drawdown</button>
+            <button type="button" data-research-measure="price" aria-pressed="false">Price &amp; fills</button>
+          </div>
+          <output id="research-chart-reading" aria-live="off"></output>
+        </div>
+        <div id="research-chart-frame" class="research-chart-frame">
+          <canvas id="research-experiment-chart" role="img" tabindex="0" aria-label="Backtest chart. Use the arrow keys to inspect plotted bars." aria-describedby="research-chart-reading"></canvas>
+        </div>
+        <ul class="research-chart-legend" id="research-chart-legend" aria-label="Chart series"></ul>
+      </div>
+    </article>
+  </div>
+
+  <div id="research-report" class="research-report" hidden>
+    <article class="panel research-report-panel" aria-labelledby="research-comparison-title">
+      <header class="panel-heading">
+        <div><h2 id="research-comparison-title">Benchmark comparison</h2><p id="research-comparison-detail" class="research-hint"></p></div>
+      </header>
+      <div class="table-scroll" role="region" aria-label="Benchmark comparison" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Strategy</th><th scope="col">Net return</th><th scope="col">Sharpe</th><th scope="col">Max drawdown</th><th scope="col">Fills</th><th scope="col">Costs</th></tr></thead>
+          <tbody id="research-comparison-body"></tbody>
+        </table>
+      </div>
+      <details class="research-report-details">
+        <summary>Slippage sensitivity · full sample</summary>
+        <div class="table-scroll" role="region" aria-label="Slippage sensitivity" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Slippage / side</th><th scope="col">Net return</th><th scope="col">Sharpe</th><th scope="col">Max drawdown</th><th scope="col">Costs</th></tr></thead>
+            <tbody id="research-sensitivity-body"></tbody>
+          </table>
+        </div>
+      </details>
+    </article>
+    <article id="research-closed" class="panel research-report-panel" aria-labelledby="research-closed-title" hidden>
+      <header class="panel-heading">
+        <div><h2 id="research-closed-title">Closed trades</h2><p id="research-closed-detail" class="research-hint"></p></div>
+      </header>
+      <dl class="research-kpis research-trade-kpis" aria-label="Closed-trade metrics">
+        <div><dt>Win rate</dt><dd id="research-trade-win-rate">—</dd></div>
+        <div><dt>Profit factor</dt><dd id="research-trade-profit-factor">—</dd></div>
+        <div><dt>Average net P&amp;L</dt><dd id="research-trade-expectancy">—</dd></div>
+        <div><dt>Realized net P&amp;L</dt><dd id="research-trade-realized">—</dd></div>
+      </dl>
+      <details class="research-report-details">
+        <summary>Matched entries and exits</summary>
+        <div class="table-scroll" role="region" aria-label="Matched entries and exits" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Instrument / side</th><th scope="col">Qty</th><th scope="col">Opened</th><th scope="col">Closed</th><th scope="col">Entry price</th><th scope="col">Exit price</th><th scope="col">Net P&amp;L</th></tr></thead>
+            <tbody id="research-closed-body"></tbody>
+          </table>
+        </div>
+      </details>
+    </article>
+    <article class="panel research-report-panel" aria-labelledby="research-fills-title">
+      <header class="panel-heading">
+        <div><h2 id="research-fills-title">Simulated fills</h2><p id="research-fills-detail" class="research-hint"></p></div>
+        <button id="research-export-fills" type="button" class="secondary-button">Export CSV</button>
+      </header>
+      <div class="table-scroll" role="region" aria-label="Simulated fills" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Bar</th><th scope="col">Instrument</th><th scope="col">Side</th><th scope="col">Qty</th><th scope="col">Fill price</th><th scope="col">Reason</th><th scope="col">Costs</th></tr></thead>
+          <tbody id="research-fills-body"></tbody>
+        </table>
+      </div>
+      <div id="research-fill-pages" class="research-pagination" hidden>
+        <button id="research-prev-fills" type="button" class="secondary-button">Previous</button>
+        <span id="research-fill-page" class="research-hint"></span>
+        <button id="research-next-fills" type="button" class="secondary-button">Next</button>
+      </div>
+    </article>
+    <details class="panel research-report-details research-methodology">
+      <summary>Backtest assumptions</summary>
+      <ul id="research-assumptions"></ul>
+    </details>
+  </div>
+
+  <dialog id="research-import-dialog" aria-labelledby="research-import-dialog-title">
+    <form id="research-import-form" class="research-import-form">
+      <header class="panel-heading">
+        <div>
+          <h2 id="research-import-dialog-title">Import market data</h2>
+          <p id="research-import-name" class="research-hint"></p>
+        </div>
+        <button id="research-import-close" type="button" class="secondary-button">Cancel</button>
+      </header>
+      <fieldset id="research-import-fields">
+        <legend class="sr-only">Dataset configuration</legend>
+        <div class="research-import-section" aria-labelledby="research-instrument-title">
+          <h3 id="research-instrument-title">Instrument</h3>
+          <div class="research-import-grid research-import-instrument">
+            <label class="research-field">Preset <select id="research-instrument-preset"></select></label>
+            <label class="research-field">Symbol <input id="research-instrument" type="text" maxlength="64" placeholder="GC" required></label>
+            <label class="research-field">Currency <input id="research-currency" type="text" maxlength="3" pattern="[A-Za-z]{3}" value="USD" required></label>
+            <label class="research-field">Tick size <input id="research-tick-size" type="number" min="0.000000000001" step="any" required></label>
+            <label class="research-field">Value per price point <input id="research-point-value" type="number" min="0.000000000001" step="any" required></label>
+          </div>
+          <p id="research-tick-value" class="research-hint"></p>
+        </div>
+        <div class="research-import-section" aria-labelledby="research-file-format-title">
+          <div class="research-import-subheading">
+            <h3 id="research-file-format-title">File format</h3>
+            <button id="research-inspect" type="button" class="secondary-button">Preview columns</button>
+          </div>
+          <div class="research-import-grid">
+            <label class="research-field">Delimiter
+              <select id="research-delimiter">
+                <option value="auto">Auto-detect</option><option value="comma">Comma</option>
+                <option value="tab">Tab</option><option value="semicolon">Semicolon</option><option value="pipe">Pipe</option>
+              </select>
+            </label>
+            <label class="research-field">Decimal separator
+              <select id="research-decimal"><option value="dot">Period</option><option value="comma">Comma</option></select>
+            </label>
+            <label class="research-field">Timestamp format
+              <select id="research-timestamp-format">
+                <option value="auto">Auto-detect</option><option value="iso">ISO 8601</option>
+                <option value="us">Month / day / year</option><option value="eu">Day / month / year</option>
+                <option value="epoch_s">Unix seconds</option><option value="epoch_ms">Unix milliseconds</option>
+                <option value="epoch_us">Unix microseconds</option><option value="epoch_ns">Unix nanoseconds</option>
+                <option value="custom">Custom format</option>
+              </select>
+            </label>
+            <label class="research-field" id="research-custom-date-wrap" hidden>Custom format <input id="research-custom-date" type="text" maxlength="80" placeholder="%Y%m%d %H%M%S"></label>
+            <label class="research-field">Source time zone <input id="research-timezone" type="text" value="UTC" maxlength="64" aria-describedby="research-timezone-hint"></label>
+            <label class="research-field">Bar interval on import
+              <select id="research-aggregate">
+                <option value="0">Keep source bars</option><option value="1">1 minute</option><option value="5">5 minutes</option>
+                <option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option>
+                <option value="240">4 hours</option><option value="1440">1 day</option>
+              </select>
+            </label>
+          </div>
+          <p id="research-timezone-hint" class="research-hint">Used for timestamps without an offset. Examples include UTC, +02:00 or America/New_York.</p>
+          <p id="research-data-limits" class="research-hint"></p>
+        </div>
+        <div class="research-import-section" aria-labelledby="research-columns-title">
+          <h3 id="research-columns-title">Columns</h3>
+          <p id="research-columns-hint" class="research-hint">A timestamp (or date), open and close are required. You can also map high, low and contract roll prices.</p>
+          <div id="research-column-mapping" class="research-import-grid"></div>
+          <div id="research-preview-table" class="table-scroll research-preview-table" role="region" aria-label="Sample file rows" tabindex="0" hidden>
+            <table><thead id="research-preview-head"></thead><tbody id="research-preview-body"></tbody></table>
+          </div>
+        </div>
+      </fieldset>
+      <p id="research-import-feedback" class="research-feedback" role="status" hidden></p>
+      <footer class="research-import-footer">
+        <button id="research-import-submit" type="submit" class="primary-button">Save dataset</button>
+      </footer>
+    </form>
+  </dialog>
+</div>

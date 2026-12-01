@@ -1,0 +1,74 @@
+  <dialog id="gate-dialog" aria-labelledby="gate-dialog-title" aria-describedby="gate-dialog-description gate-dialog-risk">
+    <header class="gate-dialog-heading">
+      <div class="gate-dialog-kicker">
+        <p class="eyebrow">Execution control</p>
+        <span class="status-pill stopped">Orders off</span>
+      </div>
+      <h2 id="gate-dialog-title">Enable broker order placement?</h2>
+      <p id="gate-dialog-description">Unlock order submission for the current connection.</p>
+    </header>
+    <div class="gate-dialog-body">
+      <dl class="gate-route" aria-label="Current order route">
+        <div>
+          <dt>Broker</dt>
+          <dd id="gate-route-broker"></dd>
+        </div>
+        <div>
+          <dt>Account</dt>
+          <dd id="gate-route-account"></dd>
+        </div>
+        <div class="gate-route-contract">
+          <dt>Instrument</dt>
+          <dd id="gate-route-contract"></dd>
+        </div>
+      </dl>
+      <div id="gate-route-warning" class="gate-route-warning">
+        <span class="gate-warning-icon" aria-hidden="true">!</span>
+        <div>
+          <p id="gate-route-mode"></p>
+          <p id="gate-dialog-risk"></p>
+        </div>
+      </div>
+      <label class="gate-warning-preference">
+        <input id="gate-dismiss-warning" type="checkbox" aria-describedby="gate-warning-preference-scope">
+        <span>
+          <span>Do not show this warning again</span>
+          <small id="gate-warning-preference-scope">Applies to this broker in this browser.</small>
+        </span>
+      </label>
+    </div>
+    <footer class="gate-dialog-actions dialog-actions">
+      <button class="secondary-button" id="cancel-enable" type="button" autofocus>Keep orders off</button>
+      <button class="primary-button" id="confirm-enable" type="button">Enable order placement</button>
+    </footer>
+  </dialog>
+
+  <dialog id="market-protection-dialog" aria-labelledby="market-protection-title" aria-describedby="market-protection-risk">
+    <form class="dialog-content" id="market-protection-form">
+      <h2 id="market-protection-title">Set dashboard exit</h2>
+      <dl id="market-protection-values" class="preview-values"></dl>
+      <p id="market-protection-risk" class="ticket-note"></p>
+      <p id="market-protection-note" class="feedback problem" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button id="market-protection-working" class="secondary-button" type="button" hidden>Working orders</button>
+        <button id="market-protection-dismiss" class="secondary-button" type="button">Back</button>
+        <button id="market-protection-submit" class="primary-button" type="submit">Arm trigger</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="market-management-dialog" aria-labelledby="market-management-title">
+    <form class="dialog-content" id="market-management-form">
+      <h2 id="market-management-title">Review account action</h2>
+      <dl id="market-management-values" class="preview-values"></dl>
+      <div id="market-management-input-wrap" class="management-price" hidden>
+        <label id="market-management-input-label" for="market-management-input">New price</label>
+        <input id="market-management-input" type="number" inputmode="decimal" disabled>
+      </div>
+      <p id="market-management-note"></p>
+      <div class="dialog-actions">
+        <button id="market-management-dismiss" class="secondary-button" type="button">Back</button>
+        <button id="market-management-submit" class="primary-button" type="submit">Confirm</button>
+      </div>
+    </form>
+  </dialog>

@@ -1,0 +1,100 @@
+#market-instrument-picker {
+  position: relative;
+  flex: 0 0 137px;
+}
+.instrument-search-field {
+  position: relative;
+}
+.instrument-search-field::before,
+.instrument-search-field::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  color: var(--teal);
+}
+.instrument-search-field::before {
+  inset: 8px auto auto 9px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.instrument-search-field::after {
+  inset: 17px auto auto 16px;
+  width: 5px;
+  height: 1px;
+  transform: rotate(45deg);
+  background: currentColor;
+}
+#market-instrument-picker[data-expiry]:not([data-expiry=""]):not(:has(input[aria-expanded="true"]))::after {
+  content: attr(data-expiry);
+  position: absolute;
+  inset: 8px 8px auto auto;
+  color: var(--muted);
+  font: 500 0.625rem var(--mono);
+  pointer-events: none;
+}
+.instrument-search-field input {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 8px 0 25px;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--field);
+  font: 600 0.75rem var(--mono);
+}
+.instrument-search-field input[aria-expanded="true"] { border-color: #538d85; }
+#market-instrument-picker[data-expiry]:not([data-expiry=""]) input[aria-expanded="false"] { padding-inline-end: 57px; }
+.instrument-current {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.instrument-current.is-problem {
+  inset: calc(100% + 4px) auto auto 0;
+  z-index: 26;
+  width: min(280px, calc(100vw - 40px));
+  height: auto;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  clip-path: none;
+  background: var(--raised);
+  color: var(--danger);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.instrument-suggestions {
+  position: absolute;
+  z-index: 25;
+  inset: calc(100% + 6px) auto auto 0;
+  width: min(305px, calc(100vw - 38px));
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+  box-shadow: 0 10px 34px #060c16aa;
+}
+.instrument-suggestions ul {
+  list-style: none;
+  position: relative;
+  margin: 0;
+  padding: 3px;
+  max-height: min(280px, 48dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.instrument-option { padding: 7px 8px; border-radius: 5px; cursor: pointer; }
+.instrument-option:hover, .instrument-option[aria-selected="true"] { background: #243448; }
+.instrument-option-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.instrument-option-heading strong { color: var(--teal); font: 650 0.75rem var(--mono); }
+.instrument-option-heading span { color: var(--subtle); font: 500 0.625rem/1.5 var(--mono); }
+.instrument-option-description { margin: 2px 0 0; color: var(--muted); font-size: 0.6875rem; overflow-wrap: anywhere; }
+.instrument-results-note { margin: 0; padding: 8px 11px; color: var(--muted); font-size: 0.75rem; }
+.instrument-retry { margin: 0 11px 8px; min-height: 28px; font-size: 0.6875rem; }

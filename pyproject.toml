@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nq-quant-research"
+dynamic = ["version"]
+description = "Tickspan for local systematic backtesting and futures trading"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["tzdata>=2024.1; platform_system == 'Windows'"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+
+[project.optional-dependencies]
+topstepx = ["websocket-client>=1.8,<2"]
+brokers = ["MetaTrader5>=5.0; platform_system == 'Windows'", "websocket-client>=1.8,<2"]
+metatrader = ["MetaTrader5>=5.0; platform_system == 'Windows'"]
+ctrader = ["websocket-client>=1.8,<2"]
+chatgpt = []
+
+[project.scripts]
+nqresearch = "nqresearch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = {attr = "nqresearch.__version__"}
+
+[tool.setuptools.package-data]
+nqresearch = ["dashboard_ui/*.html", "dashboard_ui/*.css", "dashboard_ui/*.js", "examples/*.json", "examples/*.pine"]

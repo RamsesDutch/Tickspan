@@ -1,0 +1,14 @@
+//@version=6
+strategy("20/100 EMA crossover", overlay=true, default_qty_type=strategy.fixed, default_qty_value=1)
+
+fastLength = input.int(20, "Fast period", minval=1)
+slowLength = input.int(100, "Slow period", minval=1)
+fastEma = ta.ema(close, fastLength)
+slowEma = ta.ema(close, slowLength)
+turnLong = ta.crossover(fastEma, slowEma)
+turnShort = ta.crossunder(fastEma, slowEma)
+
+if turnLong
+    strategy.entry("Long", strategy.long, qty=1)
+else if turnShort
+    strategy.entry("Short", strategy.short, qty=1)

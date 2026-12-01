@@ -1,0 +1,15 @@
+<div class="chart-account-strip">
+  <button type="button" class="secondary-button chart-account-disclosure" data-chart-account-toggle aria-expanded="true" aria-controls="chart-account-metrics" aria-label="Account metrics" title="Show or hide account metrics">
+    <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"></path>
+      <circle cx="12" cy="12" r="2.5"></circle>
+      <path class="chart-account-eye-slash" d="m3 3 18 18"></path>
+    </svg>
+  </button>
+  <dl class="chart-account-values" id="chart-account-metrics" data-chart-account-metrics aria-label="Connected account metrics">
+    <div><dt title="Latest reported account balance">Balance</dt><dd data-chart-account-value="balance">—</dd></div>
+    <div><dt data-chart-account-pnl-label title="Realized account profit and loss">Realized P&amp;L</dt><dd data-chart-account-value="pnl">—</dd></div>
+    <div data-chart-account-open hidden><dt title="Estimated gross open profit and loss for the chart contract, before fees">Open P&amp;L</dt><dd data-chart-account-value="open">—</dd></div>
+    <div data-chart-account-dll hidden><dt title="Daily loss limit entered in Tickspan Settings for display">DLL</dt><dd data-chart-account-value="dll">—</dd></div>
+  </dl>
+</div>

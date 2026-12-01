@@ -1,0 +1,251 @@
+    <section id="shadow-page" data-page="shadow" __NQ_HIDDEN_SHADOW__ aria-labelledby="shadow-title">
+      <header class="shadow-heading">
+        <div>
+          <h1 id="shadow-title">Shadow</h1>
+          <p>Watch rule-based setups and track simulated fills in a separate journal.</p>
+        </div>
+        <a class="secondary-button" href="#shadow-ai-title">AI review</a>
+      </header>
+
+      <p id="shadow-feedback" class="shadow-feedback" role="status" hidden></p>
+      <div class="shadow-archive-bar" id="shadow-archive-bar" hidden>
+        <span>Viewing an archived session</span>
+        <button class="secondary-button" id="shadow-current" type="button">Back to latest session</button>
+      </div>
+
+      <div class="shadow-workspace">
+        <article class="panel shadow-card" aria-labelledby="shadow-rules-title">
+          <header class="shadow-card-header">
+            <h2 id="shadow-rules-title">Define your strategy</h2>
+            <p>Describe your setup, review the draft, and approve the rules Shadow should follow.</p>
+          </header>
+          <form id="shadow-author" class="shadow-stack shadow-author">
+            <label for="shadow-description">Strategy description</label>
+            <textarea id="shadow-description" rows="5" maxlength="8000" placeholder="Describe when to enter long or short, when to exit, and whether to use a trade tick or a candle close." required></textarea>
+            <p class="shadow-hint">Include the timeframe and indicators. Drafting sends this text to OpenAI.</p>
+            <div id="shadow-clarifications" class="shadow-stack shadow-clarifications" hidden>
+              <h3>Clarify your rules</h3>
+              <ul id="shadow-questions"></ul>
+              <label>Answers <textarea id="shadow-answers" rows="3" maxlength="6000"></textarea></label>
+            </div>
+            <div class="shadow-actions">
+              <button id="shadow-draft" class="primary-button" type="submit" disabled>Draft with ChatGPT</button>
+              <a id="shadow-draft-sign-in" class="secondary-button" href="#shadow-ai-title">Connect ChatGPT</a>
+            </div>
+          </form>
+
+          <details id="shadow-json-source" class="shadow-strategy-alternative">
+            <summary>Use rule JSON</summary>
+            <form id="shadow-json-form" class="shadow-stack">
+              <label>Strategy JSON <textarea id="shadow-json" rows="8" maxlength="24000" spellcheck="false" required></textarea></label>
+              <div class="shadow-actions">
+                <button class="secondary-button" id="shadow-json-preview" type="submit" disabled>Preview JSON</button>
+                <button class="secondary-button" id="shadow-json-example" type="button" hidden>Load JSON example</button>
+              </div>
+            </form>
+          </details>
+
+          <section id="shadow-draft-result" class="shadow-strategy-preview" aria-labelledby="shadow-preview-title" hidden>
+            <h3 id="shadow-preview-title" tabindex="-1">Review the draft</h3>
+            <p id="shadow-draft-explanation" class="shadow-hint"></p>
+            <div id="shadow-draft-rules" class="shadow-stack" hidden></div>
+            <details id="shadow-draft-code" hidden>
+              <summary>Rule JSON</summary>
+              <pre id="shadow-draft-json"></pre>
+            </details>
+            <form id="shadow-save-strategy" class="shadow-stack" hidden>
+              <label>Strategy name <input type="text" id="shadow-draft-name" maxlength="100" required></label>
+              <button class="primary-button" id="shadow-approve" type="submit" disabled>Approve and save</button>
+            </form>
+          </section>
+
+          <form id="shadow-rules" class="shadow-stack shadow-run-controls">
+            <label>Approved strategy
+              <select id="shadow-strategy" disabled><option value="">Choose an approved strategy</option></select>
+            </label>
+            <p id="shadow-strategy-summary" class="shadow-hint" hidden></p>
+            <details id="shadow-approved-preview" hidden>
+              <summary>Approved rules</summary>
+              <div id="shadow-approved-rules" class="shadow-stack"></div>
+            </details>
+            <fieldset id="shadow-rule-fields" disabled>
+              <legend>Simulation settings</legend>
+              <div class="shadow-fields">
+                <label>Session start (NY) <input id="shadow-session-start" type="time" value="00:00" required></label>
+                <label>Session end (NY) <input id="shadow-session-end" type="time" value="23:59" required></label>
+                <label>Stop (ticks) <input id="shadow-stop-ticks" type="number" min="0" max="10000" step="1" value="0" required></label>
+                <label>Target (ticks) <input id="shadow-target-ticks" type="number" min="0" max="10000" step="1" value="0" required></label>
+                <label>Contracts <input id="shadow-contracts" type="number" min="1" step="1" value="1" required></label>
+                <label>Daily loss limit (trades) <input id="shadow-max-losses" type="number" min="1" step="1" value="2" required></label>
+              </div>
+              <p class="shadow-hint">Use 0 to leave the stop or target off.</p>
+              <details class="shadow-rule-details">
+                <summary>Stop adjustments and costs</summary>
+                <div class="shadow-fields">
+                  <label>Move stop to breakeven after (ticks) <input id="shadow-break-even-ticks" type="number" min="0" step="1" value="0" required></label>
+                  <label>Lock profit after (ticks) <input id="shadow-lock-trigger-ticks" type="number" min="0" step="1" value="0" required></label>
+                  <label>Profit locked (ticks) <input id="shadow-lock-ticks" type="number" min="0" step="1" value="0" required></label>
+                  <label>Slippage per side (ticks) <input id="shadow-slippage-ticks" type="number" min="0" step="1" value="1" required></label>
+                  <label>Commission per contract per side (USD) <input id="shadow-commission" type="number" min="0" step="0.01" value="2.50" required></label>
+                </div>
+                <p class="shadow-hint">Use 0 to turn off either stop adjustment.</p>
+              </details>
+            </fieldset>
+            <div class="shadow-actions">
+              <button class="primary-button" id="shadow-start" type="submit" disabled>Start observation</button>
+              <button class="secondary-button" id="shadow-demo" type="button" disabled>Run breakout sample</button>
+            </div>
+            <p class="shadow-hint" id="shadow-source">Connect TopstepX for live data, or run the sample locally.</p>
+          </form>
+          <details id="shadow-replay" class="shadow-replay">
+            <summary>Replay recorded trades</summary>
+            <form class="shadow-stack" id="shadow-replay-form">
+              <fieldset class="shadow-stack" id="shadow-replay-fields" disabled>
+                <legend class="sr-only">Replay source</legend>
+                <label>Recorded trade file <input id="shadow-file" type="file" accept=".csv,.jsonl,text/csv,application/x-ndjson" required></label>
+                <p class="shadow-hint">CSV or JSONL with timestamp, price, bid and ask. Up to 8 MiB.</p>
+                <label>Contract <input id="shadow-contract" type="text" maxlength="100" placeholder="CON.F.US.ENQ.Z26" required></label>
+                <div class="shadow-fields">
+                  <label>Tick size <input id="shadow-tick-size" type="number" min="0.0000001" max="1000" step="any" value="0.25" required></label>
+                  <label>Tick value (USD) <input id="shadow-tick-value" type="number" min="0.0000001" max="10000" step="any" value="5" required></label>
+                </div>
+                <button class="secondary-button" type="submit">Run replay</button>
+              </fieldset>
+            </form>
+          </details>
+        </article>
+
+        <article class="panel shadow-card shadow-monitor" aria-labelledby="shadow-observer-title">
+          <header class="shadow-card-header shadow-card-row">
+            <div>
+              <h2 id="shadow-observer-title">Session monitor</h2>
+              <p id="shadow-session-caption">Start observation or run a replay.</p>
+            </div>
+            <span id="shadow-state" class="status-pill neutral">Idle</span>
+          </header>
+          <div id="shadow-signal" class="shadow-signal" data-tone="neutral" aria-live="polite">
+            <p id="shadow-signal-label">Waiting for a session</p>
+            <p id="shadow-signal-reason"></p>
+            <dl id="shadow-signal-checks" class="shadow-checks" hidden></dl>
+          </div>
+          <div class="shadow-session-info">
+            <p id="shadow-feed-note" class="shadow-hint" hidden></p>
+            <dl class="shadow-definition">
+              <div><dt>Contract</dt><dd id="shadow-session-contract">—</dd></div>
+              <div><dt>Strategy</dt><dd id="shadow-session-strategy">—</dd></div>
+              <div><dt>Closed bars</dt><dd id="shadow-bars-ready">—</dd></div>
+              <div><dt>Last observation</dt><dd id="shadow-last-event">—</dd></div>
+            </dl>
+            <button class="secondary-button" id="shadow-stop" type="button" hidden>Stop observation</button>
+          </div>
+          <div id="shadow-position" class="shadow-position" hidden>
+            <h3 id="shadow-position-title">Open simulated position</h3>
+            <p id="shadow-position-label"></p>
+            <dl class="shadow-definition">
+              <div><dt>Entry</dt><dd id="shadow-position-entry">—</dd></div>
+              <div><dt>Stop</dt><dd id="shadow-position-stop">—</dd></div>
+              <div><dt>Target</dt><dd id="shadow-position-target">—</dd></div>
+            </dl>
+          </div>
+          <dl class="shadow-metrics">
+            <div><dt>Net P&amp;L</dt><dd id="shadow-net-pnl">—</dd></div>
+            <div><dt>Simulated exits</dt><dd id="shadow-closed-trades">—</dd></div>
+            <div><dt>Wins / losses</dt><dd id="shadow-win-loss">—</dd></div>
+            <div><dt>Skipped setups</dt><dd id="shadow-skipped">—</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <article class="panel shadow-log" aria-labelledby="shadow-ledger-title">
+        <header class="panel-heading shadow-ledger-header">
+          <div><h2 id="shadow-ledger-title">Shadow journal</h2><p class="shadow-hint">Simulated trades and decisions.</p></div>
+          <div class="shadow-ledger-controls">
+            <label class="shadow-time-zone">Time zone
+              <select id="shadow-time-zone" aria-describedby="shadow-time-zone-help">
+                <option value="ny">New York</option>
+                <option value="local">Local time</option>
+              </select>
+            </label>
+            <span id="shadow-time-zone-help" class="sr-only">Changes the display and journal dates. Strategy session hours stay in New York time.</span>
+            <div class="segments" role="group" aria-label="Shadow journal view">
+              <button id="shadow-show-trades" type="button" aria-pressed="true">Closed trades</button>
+              <button id="shadow-show-decisions" type="button" aria-pressed="false">Decision log</button>
+              <button id="shadow-show-history" type="button" aria-pressed="false">Sessions</button>
+            </div>
+          </div>
+        </header>
+        <div class="shadow-archive-bar shadow-journal-archive" id="shadow-journal-archive" hidden>
+          <span>Viewing an archived session</span>
+          <button class="secondary-button" id="shadow-journal-current" type="button">Back to latest session</button>
+        </div>
+        <div id="shadow-trades">__NQ_SHADOW_JOURNAL__</div>
+        <div id="shadow-decisions" class="table-scroll" role="region" aria-label="Rule decisions" tabindex="0" hidden>
+          <table>
+            <thead><tr><th scope="col" id="shadow-decision-time">Time (NY)</th><th scope="col">Decision</th><th scope="col">Side</th><th scope="col">Price</th><th scope="col">Reason</th></tr></thead>
+            <tbody id="shadow-decision-rows"><tr><td colspan="5">No decisions yet.</td></tr></tbody>
+          </table>
+        </div>
+        <div id="shadow-history" class="table-scroll" role="region" aria-label="Archived shadow sessions" tabindex="0" hidden>
+          <table>
+            <thead><tr><th scope="col" id="shadow-history-time">Started (NY)</th><th scope="col">Contract</th><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Exits</th><th scope="col">Net P&amp;L</th><th scope="col">Open</th></tr></thead>
+            <tbody id="shadow-history-rows"><tr><td colspan="7">No archived sessions yet.</td></tr></tbody>
+          </table>
+        </div>
+        <p id="shadow-row-count" class="shadow-table-note shadow-hint" hidden></p>
+      </article>
+
+      <article class="panel shadow-card shadow-ai" aria-labelledby="shadow-ai-title">
+        <header class="shadow-card-header shadow-card-row">
+          <div>
+            <h2 id="shadow-ai-title" tabindex="-1">AI journal review</h2>
+            <p>Connect to draft strategies and review Shadow sessions.</p>
+          </div>
+          <span id="shadow-auth-status" class="status-pill neutral">Optional</span>
+        </header>
+        <div class="shadow-ai-grid">
+          <div class="shadow-stack" id="shadow-account-controls">
+            <label id="shadow-registration-wrap" hidden>Saved sign-in
+              <select id="shadow-registration"><option value="">New ChatGPT sign-in</option></select>
+            </label>
+            <div class="shadow-actions">
+              <button class="secondary-button shadow-chatgpt-button" id="shadow-connect" type="button" data-oai-siwc-button disabled>Continue with ChatGPT</button>
+              <button class="secondary-button" id="shadow-use-api-key" type="button" hidden>Use configured OpenAI API key</button>
+              <span id="shadow-identity" hidden></span>
+              <button class="secondary-button" id="shadow-disconnect" type="button" hidden>Disconnect</button>
+              <a class="secondary-button" id="shadow-manage-usage" href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer">Manage usage</a>
+            </div>
+            <p id="shadow-auth-note" class="shadow-hint" role="status">Sign in to draft strategies or request AI reviews.</p>
+          </div>
+          <form class="shadow-stack" id="shadow-review-form" hidden>
+            <div class="shadow-model-row">
+              <label>Model <select id="shadow-model"><option value="">Use an available model</option></select></label>
+              <button class="secondary-button" id="shadow-models" type="button">Load eligible models</button>
+            </div>
+            <label class="shadow-check-option" id="shadow-include-wrap"><input type="checkbox" id="shadow-include-journal"> Include comparable broker journal trades</label>
+            <label id="shadow-review-account-wrap" hidden>Journal account <select id="shadow-review-account"></select></label>
+            <p id="shadow-review-disclosure" class="shadow-hint">This sends a summary of the selected strategy rules, trades, and decisions to OpenAI. Account identifiers and broker credentials stay local.</p>
+            <button class="primary-button" id="shadow-review" type="submit" disabled>Send data and review</button>
+          </form>
+        </div>
+        <div id="shadow-review-result" class="shadow-review-result shadow-stack" hidden>
+          <header class="shadow-card-row">
+            <h3>Review</h3>
+            <span class="shadow-hint" id="shadow-review-model"></span>
+          </header>
+          <p id="shadow-review-summary"></p>
+          <p class="shadow-hint" id="shadow-review-scope" hidden></p>
+          <ul id="shadow-review-findings" class="shadow-findings"></ul>
+        </div>
+      </article>
+
+      <dialog id="shadow-welcome" aria-labelledby="shadow-welcome-title">
+        <div class="dialog-content">
+          <h2 id="shadow-welcome-title">You’re using your ChatGPT plan</h2>
+          <p>Eligible AI reviews use your ChatGPT plan or available credits. Review activity or change limits in ChatGPT settings.</p>
+          <div class="dialog-actions">
+            <a class="secondary-button" href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer">Manage usage</a>
+            <button class="primary-button" id="shadow-welcome-close" type="button">Got it</button>
+          </div>
+        </div>
+      </dialog>
+    </section>

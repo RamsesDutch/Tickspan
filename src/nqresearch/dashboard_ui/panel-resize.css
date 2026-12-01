@@ -1,0 +1,72 @@
+.market-workstation[data-resize-columns] {
+  --resize-gutter: 14px;
+  --ticket-min: 270px;
+  --ticket-default: 300px;
+  grid-template-columns: minmax(0, 1fr) var(--resize-gutter)
+    clamp(var(--ticket-min), var(--workstation-ticket-width, var(--ticket-default)),
+      min(540px, calc(100% - 350px - var(--resize-gutter))));
+  column-gap: 0;
+}
+
+.panel-resize-handle {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  touch-action: none;
+  user-select: none;
+  outline-offset: -2px;
+}
+
+.panel-resize-handle::before {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  border-radius: 2px;
+  background: #465c71;
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.panel-resize-handle:hover::before,
+.panel-resize-handle:focus-visible::before,
+[data-panel-resizing="x"] .panel-resize-x::before,
+[data-panel-resizing="y"] .panel-resize-y::before { background: var(--teal); }
+
+.panel-resize-x { align-self: stretch; cursor: col-resize; }
+.panel-resize-x::before { width: 3px; height: min(44px, 70%); }
+.panel-resize-y { flex: 0 0 14px; height: 14px; cursor: row-resize; }
+.panel-resize-y::before { width: 46px; height: 3px; }
+
+html[data-panel-resizing="x"], html[data-panel-resizing="x"] * { cursor: col-resize !important; }
+html[data-panel-resizing="y"], html[data-panel-resizing="y"] * { cursor: row-resize !important; }
+html[data-panel-resizing] { user-select: none; }
+
+.workstation-plot {
+  height: clamp(220px, var(--workstation-plot-height, clamp(340px, calc(100vh - 340px), 570px)), max(650px, 150vh));
+}
+
+.chart-window .workstation-plot {
+  flex: 1 0 clamp(220px, var(--workstation-plot-height, clamp(245px, 46vh, 510px)), max(650px, 150vh));
+  height: auto;
+}
+.chart-window .workstation-plot[data-resize-height-set] { flex-grow: 0; }
+
+@media (max-width: 950px) {
+  .market-workstation[data-resize-columns] {
+    --resize-gutter: 10px;
+    --ticket-min: 245px;
+    --ticket-default: 28%;
+  }
+}
+
+@media (max-width: 720px) {
+  .market-workstation[data-resize-columns] { grid-template-columns: minmax(0, 1fr); }
+  .panel-resize-x { display: none; }
+}
+
+@media (max-width: 520px) {
+  .workstation-plot { height: clamp(220px, var(--workstation-plot-height, 365px), max(650px, 150vh)); }
+}
+
+@media (max-width: 460px) {
+  .chart-window .workstation-plot { flex-basis: clamp(220px, var(--workstation-plot-height, 265px), max(650px, 150vh)); }
+}

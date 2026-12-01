@@ -1,0 +1,368 @@
+.workstation-plot {
+  background: var(--chart-background, #0e1621);
+}
+
+:root[data-nq-chart-picture] .workstation-plot {
+  isolation: isolate;
+}
+
+:root[data-nq-chart-picture] .workstation-plot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--chart-image) var(--chart-image-position, 50% 50%) / var(--chart-image-fit, cover) no-repeat;
+  opacity: var(--chart-image-opacity, .35);
+}
+
+:root[data-nq-chart-picture-clipped] .workstation-plot::before {
+  inset: 0 var(--chart-plot-right-inset, 0px) var(--chart-plot-bottom-inset, 0px) 0;
+}
+
+.workstation-plot canvas { touch-action: none; }
+.workstation-plot canvas.over-price-control,
+.workstation-plot canvas.is-level-dragging,
+.workstation-plot canvas.is-price-scaling { cursor: ns-resize; }
+.workstation-plot canvas.over-time-axis { cursor: ew-resize; }
+.workstation-plot canvas.is-drawing { cursor: crosshair; }
+.workstation-plot canvas.is-time-scaling { cursor: ew-resize; }
+
+.chart-measurement-close {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto auto 0;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 0 4px 4px 0;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.chart-measurement-close:hover, .chart-measurement-close:focus-visible {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.workstation-drawings > button[data-measurement-ready]::after {
+  position: absolute;
+  top: 1px;
+  right: 2px;
+  color: var(--teal);
+  font-size: 0.625rem;
+  line-height: 1;
+  content: "×";
+}
+
+.workstation-chart { --drawing-rail-width: 40px; }
+
+.workstation-chart-stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  isolation: isolate;
+}
+
+.workstation-chart-stage > .workstation-plot { grid-area: 1 / 2; min-width: 0; }
+.workstation-chart-stage > .panel-resize-y { grid-area: 2 / 1 / 3 / -1; }
+.workstation-chart-stage:has(.workstation-drawings:not(:empty)) ~ #chart-indicator-panes {
+  margin-inline-start: var(--drawing-rail-width);
+}
+
+.chart-window .workstation-chart-stage { flex: 1 0 auto; }
+.chart-window .workstation-chart-stage > .workstation-plot {
+  min-height: clamp(220px, var(--workstation-plot-height, clamp(245px, 46vh, 510px)), max(650px, 150vh));
+}
+.chart-window .workstation-chart-stage:has(> [data-resize-height-set]) { flex-grow: 0; }
+
+.workstation-drawings {
+  grid-area: 1 / 1;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: var(--drawing-rail-width);
+  padding: 7px 3px;
+  background: var(--field);
+  border-inline-end: 1px solid var(--rule);
+}
+.workstation-drawings:empty { display: none; }
+.workstation-drawings > button, .drawing-group > summary {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  min-width: 0;
+  height: 30px;
+  min-height: 0;
+  padding: 0;
+  color: var(--subtle);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.drawing-group { position: relative; }
+.drawing-group > summary { list-style: none; }
+.drawing-group > summary::-webkit-details-marker { display: none; }
+.chart-objects-dialog { width: min(450px, calc(100% - 28px)); }
+.chart-objects-list {
+  display: grid;
+  gap: 4px;
+  max-height: 270px;
+  margin: 12px 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.chart-objects-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 7px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--subtle);
+  font-size: 0.75rem;
+}
+.chart-objects-list button { flex-shrink: 0; min-height: 26px; padding: 3px 7px; }
+.drawing-chevron {
+  position: absolute;
+  inset: auto 4px 4px auto;
+  width: 4px;
+  height: 4px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+  transform: rotate(-45deg);
+}
+.drawing-rail-divider { width: 18px; border-top: 1px solid var(--border); margin: 2px 0; }
+.drawing-group-panel {
+  position: absolute;
+  z-index: 3;
+  inset: 0 auto auto calc(100% + 7px);
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  min-width: 154px;
+  max-width: calc(100vw - 60px);
+  padding: 5px;
+  border: 1px solid #314458;
+  border-radius: 7px;
+  background: #162231;
+  box-shadow: 0 12px 24px #070c15b0;
+}
+.drawing-group:not([open]) > .drawing-group-panel { display: none; }
+.drawing-group-label {
+  margin: 2px 7px;
+  color: var(--muted);
+  font-size: 0.625rem;
+  font-weight: 650;
+}
+.drawing-group-panel button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 7px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--subtle);
+  font-size: 0.75rem;
+  text-align: start;
+  cursor: pointer;
+}
+.workstation-drawings button:hover:not(:disabled),
+.workstation-drawings button[aria-pressed="true"],
+.drawing-group > summary:hover,
+.drawing-group[data-selected] > summary,
+.drawing-group[open] > summary {
+  color: var(--teal);
+  background: #1d2e3b;
+  border-color: #334d5a;
+}
+.workstation-drawings button:focus-visible, .drawing-group > summary:focus-visible {
+  outline: 1px solid var(--teal);
+  outline-offset: 1px;
+}
+.workstation-drawings > button:disabled { opacity: .35; cursor: default; }
+
+.drawing-icon { position: relative; flex: 0 0 15px; width: 15px; height: 15px; }
+.drawing-icon::before, .drawing-icon::after { position: absolute; content: ""; }
+.drawing-icon-pointer::before {
+  inset: 1px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.drawing-icon-pointer::after {
+  inset: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.drawing-icon-trend::before, .drawing-icon-trendray::before, .drawing-icon-horizontal::before, .drawing-icon-vertical::before {
+  inset: 7px 0 auto;
+  border-top: 1px solid;
+}
+.drawing-icon-trend::before, .drawing-icon-trendray::before { transform: rotate(-38deg); }
+.drawing-icon-trend::after {
+  inset: 10px auto auto 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 12px -9px currentColor;
+}
+.drawing-icon-vertical::before { transform: rotate(90deg); }
+.drawing-icon-rectangle::before { inset: 2px 1px; border: 1px solid; border-radius: 1px; }
+.drawing-icon-trendray::after {
+  inset: 2px 1px auto auto;
+  width: 5px;
+  height: 5px;
+  border-top: 1px solid;
+  border-right: 1px solid;
+  transform: rotate(7deg);
+}
+.drawing-icon-fibretracement::before, .drawing-icon-fibextension::before {
+  inset: 1px 0;
+  background:
+    linear-gradient(currentColor, currentColor) left top / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) left 33% / 55% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) left 66% / 78% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+}
+.drawing-icon-fibextension::after {
+  inset: 4px 2px 1px auto;
+  width: 5px;
+  border-top: 1px solid;
+  border-right: 1px solid;
+  transform: skewY(-28deg);
+}
+.drawing-icon-ruler::before {
+  inset: 4px 0;
+  border: 1px solid;
+  border-radius: 1px;
+  transform: rotate(-38deg);
+  background: repeating-linear-gradient(90deg, transparent 0 2px, currentColor 2px 3px) top / 100% 3px no-repeat;
+}
+.drawing-icon-erase::before {
+  inset: 3px 1px;
+  border: 1px solid;
+  border-radius: 2px;
+  transform: rotate(-37deg);
+}
+.drawing-icon-erase::after {
+  inset: 4px 5px 5px 5px;
+  border-inline-start: 1px solid;
+  transform: rotate(-37deg);
+}
+.drawing-icon-undo::before {
+  inset: 5px 1px 2px 2px;
+  border: 1px solid;
+  border-left-color: transparent;
+  border-radius: 8px;
+}
+.drawing-icon-undo::after {
+  inset: 3px auto auto 1px;
+  width: 5px;
+  height: 5px;
+  border: 1px solid;
+  border-right: 0;
+  border-bottom: 0;
+  transform: rotate(-45deg);
+}
+
+@media (max-width: 460px) {
+  .workstation-chart { --drawing-rail-width: 36px; }
+  .chart-window .workstation-chart-stage > .workstation-plot {
+    min-height: clamp(220px, var(--workstation-plot-height, 265px), max(650px, 150vh));
+  }
+}
+
+.workstation-readout .workstation-sma-short dt { color: var(--chart-sma-short, #83b9f0); }
+.workstation-readout .workstation-sma-long dt { color: var(--chart-sma-long, #ebc17b); }
+
+.chart-window .workstation-readout,
+.chart-window .indicator-pane-header,
+.chart-window .workstation-footer {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.chart-window .workstation-readout,
+.chart-window .indicator-pane-header,
+.chart-window .indicator-overlay-readouts {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chart-window .workstation-readout { height: 38px; }
+.chart-window .workstation-readout dl,
+.chart-window .indicator-readouts { flex-wrap: nowrap; }
+
+.chart-window .workstation-footer p {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chart-colors-dialog {
+  width: min(720px, calc(100% - 24px));
+  max-height: min(760px, calc(100dvh - 24px));
+}
+
+.chart-color-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.chart-color-group {
+  display: grid;
+  grid-auto-rows: minmax(30px, auto);
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 7px 12px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+}
+
+.chart-color-group legend {
+  padding-inline: 4px;
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.chart-color-group label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--subtle);
+  font-size: 0.8125rem;
+}
+
+.workstation-chart .chart-color-group input[type="color"] {
+  min-width: 44px;
+  width: 44px;
+  height: 27px;
+  min-height: 27px;
+  padding: 2px 3px;
+  margin: 0;
+  appearance: auto;
+  cursor: pointer;
+}
+
+@media (max-width: 490px) {
+  .chart-color-groups { grid-template-columns: minmax(0, 1fr); }
+}

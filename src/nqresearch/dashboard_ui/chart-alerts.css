@@ -1,0 +1,78 @@
+.chart-alert-dialog {
+  width: min(520px, calc(100vw - 28px));
+}
+
+.chart-alert-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
+  margin-block: 12px 6px;
+}
+
+.chart-alert-form label {
+  display: grid;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.chart-alert-form label[hidden] { display: none; }
+.chart-alert-form select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.chart-alert-form > button { grid-column: 1 / -1; justify-self: start; }
+
+.chart-alert-dialog .chart-alert-help {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.chart-alert-dialog .chart-alert-form button {
+  min-height: 35px;
+  white-space: nowrap;
+}
+
+.chart-alert-list {
+  max-height: 13rem;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+  overflow: auto;
+}
+
+.chart-alert-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+}
+
+.chart-alert-state {
+  color: var(--muted);
+  font-size: 0.6875rem;
+}
+
+.chart-alert-list button, .chart-alert-notice .secondary-button {
+  min-height: 27px;
+  padding: 3px 7px;
+  font-size: 0.6875rem;
+}
+
+.chart-alert-notice {
+  display: flex;
+  align-items: center;
+  gap: 7px 10px;
+  padding: 4px 12px;
+  border-block-end: 1px solid #466864;
+  background: #173331;
+  color: var(--text);
+  font-size: 0.75rem;
+}
+
+.chart-alert-title { color: var(--teal); }
+.chart-alert-notice button { margin-inline-start: auto; }
+
+@media (max-width: 430px) { .chart-alert-notice { flex-wrap: wrap; } }

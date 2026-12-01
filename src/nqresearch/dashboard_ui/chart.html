@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="nq-csrf" content="__NQ_CSRF__">
+  <title>Futures chart | Tickspan</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/market-chart.css">
+  <link rel="stylesheet" href="/chart-appearance.css">
+  <link rel="stylesheet" href="/chart-trading.css">
+  <link rel="stylesheet" href="/chart-alerts.css">
+  <link rel="stylesheet" href="/chart-line-menu.css">
+  <link rel="stylesheet" href="/chart-indicators.css">
+  <link rel="stylesheet" href="/market-orders.css">
+  <link rel="stylesheet" href="/chart-window.css">
+  <link rel="stylesheet" href="/panel-resize.css">
+  <link rel="stylesheet" href="/position-pnl.css">
+  <script src="/appearance.js" defer></script>
+  <script src="/chart-prices.js" defer></script>
+  <script src="/alert-audio.js" defer></script>
+  <script src="/chart-alerts.js" defer></script>
+  <script src="/chart-indicators.js" defer></script>
+  <script src="/chart-drawings.js" defer></script>
+  <script src="/chart-line-menu.js" defer></script>
+  <script src="/chart-trading.js" defer></script>
+  <script src="/market-chart.js" defer></script>
+  <script src="/market-orders.js" defer></script>
+  <script src="/position-pnl.js" defer></script>
+  <script src="/chart-account.js" defer></script>
+  <script src="/market-recommendations.js" defer></script>
+  <script src="/chart-window.js" defer></script>
+  <script src="/panel-resize.js" defer></script>
+</head>
+<body class="chart-window">
+  <main id="chart-window-shell" class="chart-window-shell" aria-labelledby="chart-window-title" data-market-recommendations-view>
+    <header class="chart-window-header">
+      <div class="chart-window-identity">
+        <span class="instrument-symbol" id="chart-window-symbol" aria-hidden="true">Futures</span>
+        <h1 id="chart-window-title" class="sr-only">Futures chart</h1>
+        <span id="chart-window-status" class="status-pill neutral" role="status">Connecting</span>
+        <span id="chart-window-contract" class="chart-window-contract"></span>
+        <dl class="market-values" aria-label="Latest trade">
+          <div class="market-price"><dt>Last</dt><dd id="chart-window-last">—</dd></div>
+        </dl>
+      </div>
+      <div class="chart-window-actions">
+        <button type="button" class="secondary-button" id="chart-window-trade" aria-controls="chart-window-ticket" aria-expanded="false">Order ticket <span id="chart-window-gate" class="status-pill neutral">Checking</span></button>
+        <button type="button" class="secondary-button" id="chart-window-account-toggle" aria-controls="chart-window-account" aria-expanded="false">Orders &amp; positions</button>
+        <button type="button" class="secondary-button market-recommendations-toggle" data-market-recommendations-toggle aria-pressed="false" aria-controls="market-recommendations" title="Show live Shadow setups and AI reviews.">
+          AI recommendations <span data-market-recommendations-state aria-hidden="true">Off</span>
+        </button>
+        <a href="/market" class="secondary-button">Trading workspace</a>
+        <a href="/settings" target="_blank" rel="noopener" class="secondary-button">Settings</a>
+        <button type="button" class="secondary-button" id="chart-window-fullscreen" aria-pressed="false">Fullscreen</button>
+      </div>
+__NQ_CHART_ACCOUNT__
+    </header>
+    <p id="chart-window-note" class="chart-window-note">Connecting to the local market feed…</p>
+    <p id="chart-window-fullscreen-note" class="chart-window-note" role="status" hidden></p>
+    <p id="chart-window-order-feedback" class="feedback chart-window-feedback" role="status" hidden></p>
+    <div id="market-workstation-chart" class="workstation-chart" data-chart-trading></div>
+    <div class="chart-window-overlays">
+      <aside id="market-recommendations" class="panel market-recommendations chart-window-recommendations" aria-labelledby="market-recommendations-title" data-market-recommendations-panel hidden>
+        <header>
+          <h2 id="market-recommendations-title">AI recommendations</h2>
+        </header>
+        <div id="market-recommendations-content" data-market-recommendations-content aria-live="polite"></div>
+      </aside>
+      <div id="chart-window-ticket" class="chart-window-ticket" hidden>
+        __NQ_TRADE_TICKET__
+      </div>
+    </div>
+    <div id="chart-window-account" class="chart-window-account" hidden>
+      __NQ_TRADE_ACCOUNT__
+    </div>
+  </main>
+  __NQ_TRADE_DIALOGS__
+</body>
+</html>

@@ -1,0 +1,9 @@
+//@version=6
+indicator("Dual EMA overlay", overlay=true)
+src = input.source(close, "Source")
+fastLength = input.int(8, "Fast length", minval=1)
+slowLength = input.int(21, "Slow length", minval=1)
+fast = ta.ema(src, fastLength)
+slow = ta.ema(src, slowLength)
+plot(fast, title="EMA 8", color=#79e1ba, linewidth=2)
+plot(slow, title="EMA 21", color=#e7bd79, linewidth=2)

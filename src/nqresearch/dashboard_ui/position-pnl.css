@@ -1,0 +1,22 @@
+.position-pnl {
+  display: flex;
+  align-items: center;
+  gap: 3px 12px;
+  flex-wrap: wrap;
+  min-height: 28px;
+  padding: 2px 12px;
+  border-block-end: 1px solid var(--rule);
+  background: var(--field);
+  color: var(--subtle);
+  font-size: 0.75rem;
+}
+
+.position-pnl[hidden] { display: none; }
+.position-pnl-title { color: var(--text); }
+.position-pnl-rows { display: flex; flex: 1; gap: 5px 16px; flex-wrap: wrap; }
+.position-pnl-row { display: inline-flex; align-items: baseline; gap: 6px 10px; flex-wrap: wrap; }
+.position-pnl-row strong { color: var(--text); font-variant-numeric: tabular-nums; }
+.position-pnl-row strong[data-direction="profit"] { color: var(--teal); }
+.position-pnl-row strong[data-direction="loss"] { color: var(--danger); }
+.position-pnl-units { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.position-pnl-units select { min-height: 23px; padding: 1px 5px; font: inherit; }
